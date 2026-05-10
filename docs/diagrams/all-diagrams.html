@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biometric Voting System - Diagrams</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #fff; color: #222; }
+        .slide {
+            width: 960px; height: 720px;
+            margin: 20px auto;
+            padding: 35px 45px;
+            border: 1px solid #ddd;
+            page-break-after: always;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide:last-child { page-break-after: avoid; }
+        h2 { font-size: 22px; color: #1a237e; margin-bottom: 4px; }
+        .sub { font-size: 13px; color: #666; margin-bottom: 18px; }
+        .mermaid { display: flex; justify-content: center; align-items: center; }
+        .mermaid svg { max-width: 100%; max-height: 560px; }
+        .foot { position: absolute; bottom: 12px; right: 20px; font-size: 11px; color: #999; }
+        .cover { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .cover h1 { font-size: 36px; color: #1a237e; }
+        .cover p { font-size: 16px; color: #555; margin-top: 10px; }
+        .cover .line { width: 80px; height: 3px; background: #1a237e; margin: 18px auto; }
+        @media print { .slide { border: none; margin: 0; } }
+    </style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="slide cover">
+    <h1>Biometric Voting System</h1>
+    <div class="line"></div>
+    <p>System Architecture &amp; UML Diagrams</p>
+    <p style="font-size:13px; color:#888; margin-top:14px;">Laptop Webcam (Face) + Mobile (Fingerprint) | Unique ID | Booth Token | Smart Contracts</p>
+</div>
+
+<!-- 1. SYSTEM ARCHITECTURE -->
+<div class="slide">
+    <h2>1. System Architecture Diagram</h2>
+    <p class="sub">Laptop (webcam for face) + Android Mobile (fingerprint sensor only) via USB/ADB | Shared Booth Token</p>
+    <div class="mermaid">
+graph TB
+    subgraph LAPTOP["LAPTOP"]
+        GUI["GUI<br/>(Tkinter)"]
+        WC["Webcam<br/>(Face Recognition)"]
+        UID["Unique ID<br/>Manager"]
+        REG["Registration"]
+        AUTH["Authentication"]
+        VOTING["Voting"]
+        BIO["Biometric<br/>Engine"]
+        SEC["Security &amp;<br/>Encryption"]
+        BC["Blockchain<br/>(Smart Contracts)"]
+        DB[("SQLite DB")]
+        AUDIT["Audit<br/>Logger"]
+    end
+    subgraph MOBILE["ANDROID MOBILE (Fingerprint Only)"]
+        FP["Fingerprint<br/>Sensor"]
+        MUID["Unique ID<br/>Input"]
+    end
+    GUI --> REG
+    GUI --> AUTH
+    GUI --> VOTING
+    REG --> BIO
+    AUTH --> BIO
+    AUTH --> UID
+    REG --> SEC
+    AUTH --> SEC
+    VOTING --> SEC
+    VOTING --> BC
+    BC --> DB
+    SEC --> DB
+    REG --> DB
+    AUTH --> DB
+    VOTING --> DB
+    VOTING --> AUDIT
+    AUTH --> AUDIT
+    BIO --> WC
+    BIO <-->|"USB / ADB"| FP
+    UID <-->|"Booth Token"| MUID
+    AUDIT --> DB
+    style LAPTOP fill:#e8eaf6,stroke:#1a237e,stroke-width:2px
+    style MOBILE fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    style DB fill:#fff9c4,stroke:#f9a825
+    style WC fill:#c8e6c9,stroke:#388e3c
+    style UID fill:#e1f5fe,stroke:#0277bd
+    </div>
+    <span class="foot">Fig 1</span>
+</div>
+
+<!-- 2. DFD LEVEL 0 -->
+<div class="slide">
+    <h2>2. DFD Level 0 - Context Diagram</h2>
+    <p class="sub">Entire system as one process with external entities</p>
+    <div class="mermaid">
+graph LR
+    V(["Voter"])
+    O(["Operator"])
+    M(["Android<br/>Mobile<br/>(Fingerprint)"])
+    W(["Laptop<br/>Webcam"])
+    S["0.0<br/>Biometric Voting<br/>System"]
+    V -->|"Unique ID, Voter ID, Vote"| S
+    S -->|"Confirmation, Hash"| V
+    O -->|"Registration Data"| S
+    S -->|"Results, Status"| O
+    M -->|"Fingerprint, Unique ID"| S
+    S -->|"FP Scan Commands"| M
+    W -->|"Face Image"| S
+    S -->|"Webcam Commands"| W
+    style S fill:#e3f2fd,stroke:#1565c0,stroke-width:2px
+    style V fill:#c8e6c9,stroke:#388e3c
+    style O fill:#fff9c4,stroke:#f9a825
+    style M fill:#ffe0b2,stroke:#e65100
+    style W fill:#c8e6c9,stroke:#2e7d32
+    </div>
+    <span class="foot">Fig 2</span>
+</div>
+
+<!-- 3. DFD LEVEL 1 -->
+<div class="slide">
+    <h2>3. DFD Level 1</h2>
+    <p class="sub">System decomposed into 5 main processes</p>
+    <div class="mermaid">
+graph TB
+    V(["Voter"])
+    O(["Operator"])
+    M(["Mobile<br/>(FP)"])
+    W(["Webcam"])
+    P0["0.0<br/>Unique ID<br/>Validation"]
+    P1["1.0<br/>Registration"]
+    P2["2.0<br/>Authentication"]
+    P3["3.0<br/>Voting"]
+    P4["4.0<br/>Audit"]
+    D1[("Voter DB")]
+    D2[("Vote Store")]
+    D3[("Blockchain")]
+    D4[("Audit Logs")]
+    V -->|"Unique ID"| P0
+    M -->|"Unique ID"| P0
+    P0 -->|"Validated"| P2
+    O -->|"Reg. Data"| P1
+    W -->|"Face"| P1
+    M -->|"Fingerprint"| P1
+    P1 --> D1
+    P1 -->|"Events"| P4
+    V -->|"Voter ID"| P2
+    D1 -->|"Stored Data"| P2
+    W -->|"Live Face"| P2
+    M -->|"Live FP"| P2
+    P2 -->|"Token"| P3
+    P2 -->|"Events"| P4
+    V -->|"Vote"| P3
+    P3 --> D2
+    P3 --> D3
+    P3 -->|"Update"| D1
+    P3 -->|"Hash + Confirm"| V
+    P3 -->|"Events"| P4
+    P4 --> D4
+    P4 -->|"Results"| O
+    style P0 fill:#e1f5fe,stroke:#0277bd
+    style P1 fill:#e3f2fd,stroke:#1565c0
+    style P2 fill:#e8f5e9,stroke:#388e3c
+    style P3 fill:#fff3e0,stroke:#e65100
+    style P4 fill:#fce4ec,stroke:#c62828
+    style D1 fill:#fff9c4,stroke:#f9a825
+    style D2 fill:#fff9c4,stroke:#f9a825
+    style D3 fill:#fff9c4,stroke:#f9a825
+    style D4 fill:#fff9c4,stroke:#f9a825
+    </div>
+    <span class="foot">Fig 3</span>
+</div>
+
+<!-- 4. DFD LEVEL 2 -->
+<div class="slide">
+    <h2>4. DFD Level 2 - Authentication &amp; Voting</h2>
+    <p class="sub">Sub-processes: Unique ID &rarr; Voter ID &rarr; Face (Webcam) &rarr; FP (Mobile) &rarr; Success &rarr; Ballot &rarr; Vote &rarr; Hash &amp; Smart Contract</p>
+    <div class="mermaid">
+graph LR
+    V(["Voter"])
+    M(["Mobile<br/>(FP)"])
+    W(["Webcam"])
+    D1[("Voter DB")]
+    D2[("Vote Store")]
+    D3[("Blockchain")]
+    P20["2.0<br/>Validate<br/>Unique ID"]
+    P21["2.1<br/>Validate<br/>Voter ID"]
+    P22["2.2<br/>Face Check<br/>(Webcam)"]
+    P23["2.3<br/>FP Check<br/>(Mobile)"]
+    P24["2.4<br/>Success<br/>&amp; Token"]
+    P31["3.1<br/>Show Ballot"]
+    P32["3.2<br/>Cast Vote"]
+    P33["3.3<br/>Hash &amp;<br/>Smart Contract"]
+    V -->|"Unique ID"| P20
+    M -->|"Unique ID"| P20
+    P20 -->|"Match"| P21
+    V -->|"Voter ID"| P21
+    D1 -->|"Record"| P21
+    P21 --> P22
+    W -->|"Face"| P22
+    P22 -->|"Pass"| P23
+    M -->|"Fingerprint"| P23
+    P23 -->|"Pass"| P24
+    P24 -->|"Token"| P31
+    P31 -->|"Candidates"| V
+    V -->|"Selection"| P32
+    P32 --> P33
+    P33 --> D2
+    P33 --> D3
+    P33 -->|"Update"| D1
+    P33 -->|"Hash Confirm"| V
+    style P20 fill:#e1f5fe,stroke:#0277bd
+    style P21 fill:#e8f5e9,stroke:#388e3c
+    style P22 fill:#e8f5e9,stroke:#388e3c
+    style P23 fill:#e8f5e9,stroke:#388e3c
+    style P24 fill:#e8f5e9,stroke:#388e3c
+    style P31 fill:#fff3e0,stroke:#e65100
+    style P32 fill:#fff3e0,stroke:#e65100
+    style P33 fill:#fff3e0,stroke:#e65100
+    style D1 fill:#fff9c4,stroke:#f9a825
+    style D2 fill:#fff9c4,stroke:#f9a825
+    style D3 fill:#fff9c4,stroke:#f9a825
+    </div>
+    <span class="foot">Fig 4</span>
+</div>
+
+<!-- 5. USE CASE -->
+<div class="slide">
+    <h2>5. Use Case Diagram</h2>
+    <p class="sub">Actors and their interactions with the system</p>
+    <div class="mermaid">
+graph LR
+    V["Voter"]
+    O["Operator"]
+    M["Android<br/>Mobile<br/>(FP Only)"]
+    W["Laptop<br/>Webcam"]
+    subgraph BVS["Biometric Voting System"]
+        UC0(["Enter Unique ID"])
+        UC1(["Register"])
+        UC2(["Enter Voter ID"])
+        UC3(["Face Auth<br/>(Webcam)"])
+        UC4(["Fingerprint Auth<br/>(Mobile)"])
+        UC5(["Cast Vote"])
+        UC6(["View Results"])
+        UC7(["Manage Booth"])
+    end
+    V --- UC0
+    V --- UC1
+    V --- UC2
+    V --- UC3
+    V --- UC4
+    V --- UC5
+    O --- UC1
+    O --- UC6
+    O --- UC7
+    M --- UC4
+    W --- UC3
+    UC0 -.->|"extend"| UC2
+    UC2 -.->|"extend"| UC3
+    UC3 -.->|"extend"| UC4
+    UC4 -.->|"extend"| UC5
+    style BVS fill:#e8eaf6,stroke:#1a237e,stroke-width:2px
+    style V fill:#c8e6c9,stroke:#388e3c
+    style O fill:#fff9c4,stroke:#f9a825
+    style M fill:#ffe0b2,stroke:#e65100
+    style W fill:#c8e6c9,stroke:#2e7d32
+    </div>
+    <span class="foot">Fig 5</span>
+</div>
+
+<!-- 6. CLASS DIAGRAM -->
+<div class="slide">
+    <h2>6. Class Diagram</h2>
+    <p class="sub">Core classes and relationships</p>
+    <div class="mermaid">
+classDiagram
+    class VotingApp {
+        +booth_token
+        +show_screens()
+        +reset()
+    }
+    class UniqueIDManager {
+        +validate_cross_device()
+        +send_to_mobile()
+        +clear_session()
+    }
+    class RegistrationService {
+        +register_voter()
+        +capture_face_webcam()
+        +capture_fp_mobile()
+    }
+    class AuthenticationService {
+        +validate_unique_id()
+        +validate_voter_id()
+        +verify_face_webcam()
+        +verify_fingerprint_mobile()
+    }
+    class VotingService {
+        +cast_vote()
+        +confirm_hash()
+        +store_smart_contract()
+        +get_results()
+    }
+    class BiometricEngine {
+        +encode_face()
+        +match_fingerprint()
+    }
+    class CryptoService {
+        +encrypt()
+        +decrypt()
+        +hash_sha256()
+    }
+    class TokenManager {
+        +generate_token()
+        +validate()
+        +consume()
+    }
+    class BlockchainService {
+        +add_block()
+        +store_smart_contract()
+        +validate_chain()
+    }
+    class ADBManager {
+        +fingerprint_scan()
+        +send_unique_id()
+        +verify_booth_token()
+    }
+    class WebcamManager {
+        +activate()
+        +capture_frame()
+        +release()
+    }
+    class DatabaseManager {
+        +query()
+        +store()
+    }
+    class AuditLogger {
+        +log_event()
+    }
+    VotingApp --> UniqueIDManager
+    VotingApp --> RegistrationService
+    VotingApp --> AuthenticationService
+    VotingApp --> VotingService
+    AuthenticationService --> UniqueIDManager
+    RegistrationService --> BiometricEngine
+    AuthenticationService --> BiometricEngine
+    RegistrationService --> CryptoService
+    AuthenticationService --> TokenManager
+    VotingService --> BlockchainService
+    VotingService --> CryptoService
+    VotingService --> TokenManager
+    BiometricEngine --> ADBManager
+    BiometricEngine --> WebcamManager
+    RegistrationService --> DatabaseManager
+    AuthenticationService --> DatabaseManager
+    VotingService --> DatabaseManager
+    BlockchainService --> DatabaseManager
+    AuditLogger --> DatabaseManager
+    </div>
+    <span class="foot">Fig 6</span>
+</div>
+
+<!-- 7. SEQUENCE DIAGRAM - AUTHENTICATION -->
+<div class="slide">
+    <h2>7. Sequence Diagram - Authentication Flow</h2>
+    <p class="sub">Unique ID &rarr; Voter ID &rarr; Face (Webcam) &rarr; Fingerprint (Mobile) &rarr; Success + Token</p>
+    <div class="mermaid">
+sequenceDiagram
+    actor V as Voter
+    participant GUI as GUI
+    participant UID as UniqueID Mgr
+    participant AUTH as Auth
+    participant WC as Webcam
+    participant MOB as Mobile (FP)
+    participant DB as Database
+
+    V->>GUI: Enter Unique ID (laptop)
+    V->>MOB: Enter Unique ID (mobile)
+    GUI->>UID: validate_cross_device()
+    UID->>MOB: verify booth token match
+    MOB-->>UID: Unique ID confirmed
+    UID-->>GUI: IDs match
+    V->>GUI: Enter Voter ID
+    GUI->>AUTH: validate_voter_id()
+    AUTH->>DB: check voter
+    DB-->>AUTH: eligible
+    AUTH->>WC: capture face
+    WC-->>AUTH: face encoding
+    AUTH->>DB: compare encoding
+    DB-->>AUTH: match >= 85%
+    AUTH->>MOB: scan fingerprint
+    MOB-->>AUTH: fingerprint data
+    AUTH->>DB: compare minutiae
+    DB-->>AUTH: match >= 90%
+    AUTH-->>GUI: BOTH MATCH - success + token
+    GUI-->>V: Success screen
+    </div>
+    <span class="foot">Fig 7</span>
+</div>
+
+<!-- 8. SEQUENCE DIAGRAM - VOTING -->
+<div class="slide">
+    <h2>8. Sequence Diagram - Vote Casting &amp; Smart Contract</h2>
+    <p class="sub">Ballot &rarr; Vote &rarr; Hash Confirmation &rarr; Smart Contract Storage</p>
+    <div class="mermaid">
+sequenceDiagram
+    actor V as Voter
+    participant GUI as GUI
+    participant VOT as Voting
+    participant CRYPTO as Crypto
+    participant BC as Blockchain
+    participant DB as Database
+
+    GUI->>V: Show ballot (candidates)
+    V->>GUI: Select candidate
+    V->>GUI: Confirm selection
+    GUI->>VOT: cast_vote(token, candidate)
+    VOT->>CRYPTO: hash_sha256(vote_data)
+    CRYPTO-->>VOT: vote hash
+    VOT-->>GUI: show hash for confirmation
+    GUI-->>V: Display vote hash
+    V->>GUI: Confirm hash
+    VOT->>DB: store encrypted vote
+    VOT->>BC: store as smart contract
+    BC->>DB: add blockchain block
+    VOT->>DB: mark voter as voted
+    VOT-->>GUI: confirmation + hash
+    GUI-->>V: Vote confirmed
+    </div>
+    <span class="foot">Fig 8</span>
+</div>
+
+<!-- 9. ACTIVITY DIAGRAM -->
+<div class="slide">
+    <h2>9. Activity Diagram - Complete Voting Process</h2>
+    <p class="sub">Full workflow with decision points: Unique ID &rarr; Biometrics &rarr; Success &rarr; Ballot &rarr; Smart Contract</p>
+    <div class="mermaid">
+flowchart TD
+    A(["Start"]) --> A1["Enter Unique ID<br/>(Both Devices)"]
+    A1 --> A2{"IDs Match<br/>via Booth Token?"}
+    A2 -->|No| X["Rejected"]
+    A2 -->|Yes| B["Enter Voter ID"]
+    B --> C{"ID Valid &amp;<br/>Not Voted?"}
+    C -->|No| X
+    C -->|Yes| D["Face Scan<br/>(Laptop Webcam)"]
+    D --> E{"Face >= 85%?"}
+    E -->|No| X
+    E -->|Yes| F["Fingerprint Scan<br/>(Mobile)"]
+    F --> G{"FP >= 90%?"}
+    G -->|No| X
+    G -->|Yes| H["Both Match<br/>Success Screen"]
+    H --> H1["Generate Token"]
+    H1 --> I["Show Ballot"]
+    I --> J["Select Candidate"]
+    J --> K{"Confirm?"}
+    K -->|No| J
+    K -->|Yes| L["Hash Vote<br/>(SHA-256)"]
+    L --> L1["Show Hash<br/>Confirmation"]
+    L1 --> M["Store as<br/>Smart Contract"]
+    M --> N["Blockchain Block"]
+    N --> O["Mark Voted"]
+    O --> P["Vote Confirmed"]
+    P --> Q(["End"])
+    X --> Q
+    style A fill:#4caf50,color:#fff,stroke:#2e7d32
+    style Q fill:#4caf50,color:#fff,stroke:#2e7d32
+    style X fill:#ef5350,color:#fff,stroke:#c62828
+    style H fill:#66bb6a,color:#fff,stroke:#2e7d32
+    style H1 fill:#42a5f5,color:#fff,stroke:#1565c0
+    style L fill:#42a5f5,color:#fff,stroke:#1565c0
+    style M fill:#42a5f5,color:#fff,stroke:#1565c0
+    style P fill:#66bb6a,color:#fff,stroke:#2e7d32
+    </div>
+    <span class="foot">Fig 9</span>
+    
+</div>
+
+<!-- 10. COLLABORATION DIAGRAM -->
+<div class="slide">
+    <h2>10. Collaboration (Communication) Diagram</h2>
+    <p class="sub">Object interactions with numbered message sequence</p>
+    <div class="mermaid">
+graph TB
+    V[":Voter"] ---|"1: enterUniqueID()"| GUI[":GUI"]
+    GUI ---|"2: validateCrossDevice()"| UID[":UniqueID Mgr"]
+    UID ---|"3: verifyBoothToken()"| MOB[":Mobile (FP)"]
+    V ---|"4: enterVoterID()"| GUI
+    GUI ---|"5: validate()"| AUTH[":Auth"]
+    AUTH ---|"6: lookup()"| DB[":Database"]
+    AUTH ---|"7: verifyFace()"| WC[":Webcam"]
+    AUTH ---|"8: verifyFP()"| MOB
+    AUTH ---|"9: issueToken()"| TOK[":TokenMgr"]
+    GUI ---|"10: castVote()"| VOT[":Voting"]
+    VOT ---|"11: hashVote()"| CRYPTO[":Crypto"]
+    VOT ---|"12: confirmHash()"| GUI
+    VOT ---|"13: storeSmartContract()"| BC[":Blockchain"]
+    VOT ---|"14: store()"| DB
+    VOT ---|"15: log()"| AUDIT[":Audit"]
+    style V fill:#c8e6c9,stroke:#388e3c
+    style GUI fill:#e3f2fd,stroke:#1565c0
+    style MOB fill:#ffe0b2,stroke:#e65100
+    style WC fill:#c8e6c9,stroke:#2e7d32
+    style DB fill:#fff9c4,stroke:#f9a825
+    style UID fill:#e1f5fe,stroke:#0277bd
+    </div>
+    <span class="foot">Fig 10</span>
+</div>
+
+<script>
+    mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        themeVariables: {
+            primaryColor: '#e3f2fd',
+            primaryTextColor: '#222',
+            primaryBorderColor: '#1a237e',
+            lineColor: '#1a237e',
+            secondaryColor: '#f5f5f5',
+            tertiaryColor: '#fff',
+            fontSize: '13px'
+        },
+        flowchart: { useMaxWidth: true, htmlLabels: true, curve: 'basis' },
+        sequence: { useMaxWidth: true, actorMargin: 30, messageMargin: 25 }
+    });
+</script>
+
+</body>
+</html>

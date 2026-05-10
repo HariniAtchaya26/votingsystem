@@ -1,0 +1,2352 @@
+=== PAGE 1 ===
+i 
+ 
+  
+DEEP LEARNING BASED DIGITAL FORGERY DETECTION 
+USING EXPLAINABLE AI 
+A PROJECT REPORT 
+ 
+Submitted By 
+ 
+ 
+RASHMINA SHERIN M (820621104066) 
+SHAHIN ROSE M (820621104079) 
+THAMREEN M (820621104085) 
+VARSHA G (820621104086) 
+ 
+ 
+In partial fulfillment for the award of the degree 
+Of 
+BACHELOR OF ENGINEERING 
+IN 
+COMPUTER SCIENCE & ENGINEERING 
+ARASU ENGINEERING COLLEGE, KUMBAKONAM 
+ANNA UNIVERSITY: CHENNAI 600 025 
+ 
+ 
+MAY 2025 
+
+=== PAGE 2 ===
+ii 
+ 
+DECLARATION 
+ 
+ 
+We hereby declare that the Project work entitled “DEEP LEARNING BASED 
+DIGITAL FORGERY DETECTION USING EXPLAINABLE AI” is submitted 
+in partial fulfillment of requirement for the award of the degree in B.E., Anna 
+University Chennai, is a record of our own work carried out by us during the 
+academic year 2025 under the supervision and guidance of Dr.KALAIMANI 
+SHANMUGAM, M.Tech.,Ph.D., Professor, Department of Computer Science and 
+Engineering, Arasu Engineering College at Kumbakonam. The extent and source of 
+information are derived from the existing literature and have been indicated through 
+the dissertation at appropriate places. The matter embodied in this work is original 
+and has not been submitted for the award of any other degree, either in this or any 
+other university. 
+ 
+ 
+Name Register number Signature 
+RASHMINASHERIN M 820621104066 
+SHAHIN ROSE M 820621104079 
+THAMREEN M 820621104085 
+VARSHA G 820621104086 
+ 
+I certify that the declaration made above by the candidate is true. 
+ 
+ 
+ 
+Dr. KALAIMANI SHANMUGAM, M Tech., Ph. D., 
+Professor 
+SIGNATURE OF THE GUIDE 
+=== PAGE 3 ===
+iii 
+ 
+ANNA UNIVERSITY: CHENNAI 600 025 
+BONAFIDE CERTIFICATE 
+Certified that this project report “ DEEP LEARNING BASED DIGITAL 
+FORGERY DETECTION USING EXPLAINABLE AI” is the bonafide work 
+of RASHMINA SHERIN M (820621104066),SHAHIN ROSE.M 
+(820621104079),THAMREEN  M  (820621104085)  and  VARSHA  G 
+(820621104086) who carried out the project work under my supervision. 
+ 
+ 
+ 
+ 
+ 
+SIGNATURE SIGNATURE 
+Dr. Kalaimani Shanmugam M. Tech,Ph.D, Dr. Kalaimani Shanmugam M. Tech,Ph.D, 
+HEAD OF THE DEPARTMENT 
+ 
+Professor, 
+SUPERVISOR 
+ 
+Professor, 
+Computer Science & Engineering, 
+ 
+Arasu Engineering College, 
+Computer Science & Engineering, 
+ 
+Arasu Engineering College, 
+Kumbakonam - 612501 Kumbakonam - 612501 
+ 
+ 
+Submitted for Project Viva-Voce examination held on:   
+ 
+ 
+ 
+ 
+INTERNAL EXAMINER EXTERNAL EXAMINER 
+=== PAGE 4 ===
+iv 
+ 
+ACKNOWLEDGEMENT 
+Apart from the efforts of us, the success of our project depends largely on the 
+encouragement and guidelines of many others. It is our pleasure to give our special 
+thanks to ANNA UNVIERSITY. Also we thank to ARASU ENGINEERING COLLEGE 
+especially to our Chairman Mr. R.THIRUNAVUKARASU M.A., and other management 
+people for permitted us to carry out this project work. 
+At the outset, we wish to express our sincere gratitude to our beloved PARENTS 
+who are solely responsible for the successful completion of our B.E Degree course. 
+We like to express our deep gratitude to our respected Principal, 
+Dr.T.BALAMURUGAN M.E., Ph.D., for providing us all necessary facilities to carry out 
+our project successfully. 
+I am very proud and thankful to Dr. KALAIMANI SHANMUGAM M.TECH, 
+Ph.D., Head of Computer Science & Engineering department, for her valuable advice 
+and innovative ideas by various stages of my work. 
+Our  heartfelt  gratitude  to  our  project  coordinator Mrs. L.SELVA ADAIKALA 
+GERMENI M.Tech., Assistant Professor of CSE department who continuously supported 
+us in every possible way, from initial advice to encouragement till now. 
+We  would  like  to  show  our  greatest  appreciation  to  our  project guide 
+Dr. KALAIMANI SHANMUGAM M.TECH, Ph.D.,Professor of CSE department. We 
+feel motivated and encouraged every time when we attended her meeting. Without her 
+encouragement and guidance this project would not have materialized. 
+I also extend my hearty thanks to all the staff members and friends in our college 
+who encouraged us to successfully complete this project. 
+=== PAGE 5 ===
+v 
+ 
+ 
+ 
+ABSTRACT 
+Digital forgery involves manipulating or altering digital content like images, 
+videos, or documents to deceive or mislead, making it appear genuine or authentic. 
+Among the most concerning types of digital forgeries are those involving identity 
+documents and deepfake videos. There are unique challenges associated with  each 
+type of media for efficient forgery detection. The project aims to develop a Deep 
+Learning based Digital Forgery Detection System Using Explainable AI (XAI). The 
+proposed methodology uses a pre-trained model ResNet-50 and Convolution Neural 
+Network to classify the document image or video is real or fake. The projects 
+navigates this crucial turning point by using Explainable  AI’s SHAP technique to 
+explain the results of a customized CNN model painstakingly trained on a pair of 
+datasets collected from  Aadhaar Card Images Dataset and Small -scale Deepfake 
+Forgery Video Dataset. The results obtained from the analysis reveals that the 
+proposed approach using CNN model is most effective in detecting image forgeries 
+and provides valuable explanations for decision interpretability thereby protect 
+individuals and institutions from the threats posed by deepfake videos. 
+=== PAGE 6 ===
+vi  
+ TABLE OF CONTENT  
+CHAPTER 
+NO TITLE 
+PAGE 
+NO 
+ ABSTRACT V 
+ LIST OF FIGURES IX 
+ LIST OF ABBREVATIONS  
+1 INTRODUCTION  
+2 LITERATURE SURVEY  
+3 PROBLEM DEFINITIONS  
+ 3.1 PROBLEM STATEMENT  
+ 3.2 EXISTING SYSTEM  
+ 3.3 PROPOSED SYSTEM  
+4 SYSTEM STUDY  
+ 4.1 FEASIBILITY STUDY  
+ 4.1.1 Technical Feasibility  
+ 4.1.2 Operational Feasibility  
+ 4.1.3 Economical Feasibility  
+5 SYSTEM REQUIREMENTS  
+ 5.1 HARDWARE REQUIREMENTS  
+ 5.2 SOFTWARE REQUIREMENTS  
+6 SYSTEM DESIGN  
+ 6.1 SYSTEM ARCHITECTURE  
+ 6.2 DATA FLOW DIAGRAM  
+X
+1
+14
+27
+27
+28
+29
+31
+31
+32
+33
+33
+34
+34
+34
+37
+37
+38
+=== PAGE 7 ===
+vii  
+ 
+ 6.3 UML DIAGRAM  
+ 6.3.1 Use Case Diagram  
+ 6.3.2 Class Diagram  
+ 6.3.3 Sequence Diagram  
+ 6.3.4 Collaboration Diagram  
+7 SYSTEM IMPLEMENTATION  
+ 7.1 SYSTEM DESCRIPTION  
+ 7.2 MODULES  
+ 7.2.1 Data Collection  
+ 7.2.2 Balance Dataset Design  
+ 7.2.3 Data Preparation  
+ 7.2.4 Model Selection  
+ 7.2.5 Model Training and Explainability  
+ 7.2.6 Analysis and Prediction  
+ 7.2.7 Accuracy on Test Set  
+ 7.2.8 Saving the Trained Model  
+8 SYSTEM TESTING  
+ 8.1 TESTING OBJECTIVES  
+ 8.2 LEVELS OF TESTING  
+ 8.2.1 Black-Box Testing  
+ 8.2.2 White-Box Testing  
+39
+39
+41
+42
+43
+44
+44
+44
+44
+45
+46
+47
+48
+49
+50
+52
+53
+53
+54
+54
+55
+=== PAGE 8 ===
+viii  
+ 
+ 
+ 
+ 
+ 8.2.3 Unit Testing  
+   
+ 8.2.4 Integration Testing  
+   
+ 8.2.5 System Testing  
+ 8.2.6 Acceptance Testing  
+9 SAMPLE CODE  
+ 9.1 TRAINING  
+ 9.2 PREDICTION SERVER  
+ 9.3 APPLICATION  
+10 SCREENSHOTS  
+11      
+    
+     
+12 REFERENCES  
+54
+54
+55
+55
+57
+57
+60
+62
+73
+CONCLUSION  AND  FUTURE  ENHANCEMENT                          77
+11.1  CONCLUSION                                                                           77
+11.2  FUTURE  ENHANCEMENT                                                      78
+79
+=== PAGE 9 ===
+ix  
+ 
+ 
+ 
+ 
+ 
+LIST OF FIGURE 
+ 
+ 
+     
+    
+6.2 Dataflow Diagram  
+ 
+6.3 
+ 
+Use Case Diagram 
+ 
+ 
+ 
+6.4 
+ 
+Class Diagram 
+ 
+ 
+ 
+6.5 
+ 
+Sequence Diagram 
+ 
+ 
+ 
+6.6 
+ 
+Collaboration Diagram 
+ 
+ 
+FIGURE  NO  TITLE  PAGE  NO
+6.1  System  Architecture  37
+38
+39
+41
+42
+43
+=== PAGE 10 ===
+x  
+ 
+ 
+ 
+ 
+LIST OF ABBREAVTIONS 
+ 
+ 
+ 
+ 
+SHAP 
+XAI 
+CNN 
+SHapley Additive exPlanations 
+Explainable AI 
+Convolutional Neural Network 
+=== PAGE 11 ===
+ 
+CHAPTER 1 
+ 
+1. INTRODUCTION 
+ 
+1.1 Deep Learning 
+ 
+Deep Learning is a subfield of machine  learning inspired by the structure and 
+function of the human brain, specifically artificial neural networks. It focuses on 
+algorithms that learn hierarchical representations of data, enabling machines to 
+automatically extract high -level features from raw input. Over the past decade, deep 
+learning has significantly advanced fields such as computer vision, natural language 
+processing, speech recognition, and robotics. 
+At the core of deep learning are artificial neural networks composed of layers of 
+interconnected nodes (neurons), where each layer learns to transform the input data into 
+more abstract and useful representations. The most commonly used architectures 
+include Convolutional Neural Networks (CNNs), Recurrent Neural Networks (RNNs), 
+and more recently, Transformer models. 
+One of the key strengths of deep learning is its ability to improve performance with 
+large volumes of data and computational power. Unlike traditional machine learning 
+techniques, which often rely on hand-crafted features, deep learning models can learn 
+directly from raw data, leading to higher accuracy and better generalization in many 
+complex tasks. 
+1.2 How does deep learning work? 
+ 
+Deep learning works by using artificial neural networks to learn from data. 
+Neural networks are made up of layers of interconnected nodes, and each node is 
+1 
+=== PAGE 12 ===
+ 
+responsible for learning a specific feature of the data.  Building on our previous 
+example with images in an image recognition network, the first layer of nodes might 
+learn to identify edges, the second layer might learn to identify shapes, and the third 
+layer might learn to identify objects. 
+As the network learns, the weights on the connections between the nodes are 
+adjusted so that the network can better classify the data. This process is called 
+training, and it can be done using a variety of techniques, such as supervised 
+learning, unsupervised learning, and reinforcement learning. 
+Once a neural network has been trained, it can be used to make predictions with new 
+data it’s received. 
+1.3 Deep learning vs. machine learning: 
+ 
+Both deep learning and machine learning are branches of artificial 
+intelligence, with machine learning being a broader term encompassing various 
+techniques, including deep learning. Both machine learning and deep learning 
+algorithms can be trained on labelled or unlabelled data, depending on the task and 
+algorithm. 
+Machine learning and deep learning are both applicable to tasks such as image 
+recognition, speech recognition, and natural language processing. However, deep 
+learning often outperforms traditional machine learning in complex pattern 
+recognition tasks like image classification and object detection due to its ability to 
+learn hierarchical representations of data. 
+2 
+=== PAGE 13 ===
+ 
+1.4 Deep learning applications 
+ 
+Deep learning can be used in a wide variety of applications, including: 
+ 
+ Image recognition: To identify objects and features in images, such as 
+people, animals, places, etc. 
+ Natural language processing: To help understand the meaning of text, 
+such as in customer service chatbots and spam filters. 
+ Finance: To help analyze financial data and make predictions about 
+market trends 
+ Text to image: Convert text into images, such as in the Google 
+Translate app. 
+1.5 Types of deep learning: 
+ 
+There are many different  types of deep learning models. Some of the most 
+common types include: 
+ Convolutional neural networks (CNNs) 
+CNNs are used for image recognition and processing. They are particularly 
+good at identifying objects in images, even when those objects are partial ly 
+obscured or distorted. 
+ Deep reinforcement learning 
+Deep reinforcement learning is used for robotics and game playing. It is a type 
+of machine learning that allows an agent to learn how to behave in an 
+environment by interacting with it and receiving rewards or punishments. 
+3 
+=== PAGE 14 ===
+ 
+ 
+ Recurrent neural networks (RNNs) 
+RNNs are used for natural language processing and speech recognition. They 
+are particularly good at understanding the context of a sentence or phrase, and 
+they can be used to generate text or translate languages. 
+1.6 What are the benefits of using deep learning models? 
+ 
+There are a number of benefits to using deep learning models, including: 
+ 
+ Large dataset training : This makes them very scalable, and able to learn 
+from a wider range of experiences, making more accurate predictions. 
+ Data-driven learning: DL models can learn in a data -driven way, requiring 
+less human intervention to train them, increasing efficiency and scalability. 
+These models learn from data that is constantly being generated, such as data 
+from sensors or social media. 
+1.7 Challenges of using deep learning: 
+ 
+Deep learning also has a number of challenges, including: 
+ 
+ Data requirements: Deep learning models require large amounts of data to 
+learn from, making it difficult to apply deep learning to problems where there 
+is not a lot of data available. 
+ Overfitting: DL models may be prone to overfitting. This means that they can 
+learn the noise in the data rather than the underlying relationships. 
+ Bias: These models can potentially be biased, depending on the data that it’s 
+based on. This can lead to unfair or inaccurate predictions. It is important to 
+take steps to mitigate bias in deep learning models. 
+4 
+=== PAGE 15 ===
+ 
+1.8 Importance of Deep Learning: 
+ 
+Deep Learning has become one of the most transformative technologies in the 
+field of artificial intelligence, significantly advancing the capabilities of machines to 
+perform complex tasks with high accuracy. Its importance stems from several key 
+factors: 
+ Automatic Feature Extraction: Deep learning models can learn features 
+directly from raw data without the need for manual feature engineering. This 
+allows for more efficient and scalable solutions, especially in tasks involving 
+high-dimensional data like images, audio, and text. 
+ High Accuracy and Performance: When trained on large datasets, deep 
+learning models often outperform traditional machine learning algorithms, 
+particularly in areas such as image classification, speech recognition, and 
+natural language processing. 
+ Wide Range of Applications: Deep learning powers many modern 
+technologies, including virtual assistants (e.g., Siri, Alexa), facial recognition 
+systems, medical diagnosis tools, recommendation systems, self-driving cars, 
+and more. Its versatility makes it applicable across diverse industries. 
+ Handling Complex and Unstructured Data: Traditional algorithms struggle 
+with unstructured data such as images, video, or natural language. Deep 
+learning excels in extracting meaningful patterns fro m such data types, 
+making it ideal for real-world applications. 
+ Continuous Learning and Improvement: Deep learning systems can be 
+fine-tuned and updated as more data becomes available, allowing models to 
+improve over time and adapt to new scenarios. 
+5 
+=== PAGE 16 ===
+ 
+1.6 Applications of Deep Learning 
+ 
+ Computer Vision: 
+ Image classification (e.g., detecting cancer in X-rays). 
+ Object detection (e.g., autonomous vehicles). 
+ Image generation and enhancement. 
+ Natural Language Processing (NLP): 
+ 
+● Sentiment analysis. 
+● Machine translation (e.g., Google Translate). 
+● Text summarization and question-answering. 
+ Speech Recognition: 
+ Voice assistants (e.g., Alexa, Siri). 
+ Automated transcription. 
+ 
+ 
+1.7 Advantages of Deep Learning 
+ 
+• High Accuracy: Excels at tasks requiring complex feature extraction and 
+pattern recognition. 
+• Scalable: Can process massive datasets effectively. 
+• Versatility: Applicable to diverse data types (images, text, audio, video). 
+ 
+1.8 Explainable AI: 
+ 
+Explainable AI (XAI) is a field that focuses on making  AI models' decision- 
+making processes and outputs understandable to humans. It aims to provide 
+transparency and interpretability, helping users understand how AI models reach 
+6 
+=== PAGE 17 ===
+ 
+conclusions and increase trust in their decisions. XAI can be applied to vario us 
+AI tasks, from natural language processing to image recognition, enabling 
+stakeholders to better understand and leverage AI systems. 
+Why is XAI important? 
+ 
+ Trust and Accountability: XAI helps users understand the reasoning behind 
+AI predictions, building trust and fostering accountability when  AI systems 
+make decisions. 
+ Debugging and Improvement: By understanding how AI models work, 
+developer’s can more effectively debug them and identify areas for 
+improvement. 
+ Regulatory Compliance: Many industri es are subject to regulations 
+requiring transparency in AI decision -making, and XAI facilitates 
+compliance. 
+ Decision Support: XAI can empower users to better understand and leverage 
+AI insights, enabling informed decision-making. 
+ 
+Techniques: 
+ 
+ Transparency: XAI aims to make AI models and their decision-making 
+processes understandable. 
+ Interpretability: This refers to the ability to understand the factors 
+influencing an AI model's output. 
+ Post-hoc Explanations: These techniques analyze an AI model's output to 
+provide explanations after the fact, such as using methods like LIME or 
+SHAP. 
+7 
+=== PAGE 18 ===
+ 
+ Causal AI: This field focuses on identifying causal relationships within 
+data to provide explanations that are grounded in the underlying 
+causes of outcomes. 
+ Counterfactual Explanations: These techniques provide 
+alternative scenarios to understand how a decision might have been 
+different under different conditions. 
+Examples of XAI in Action: 
+ 
+ Medical Diagnosis: XAI can explain why a model suggests a 
+particular diagnosis, helping doctors understand the reasoning and 
+potentially detect errors. 
+ Loan Applications: XAI can explain why a loan application was rejected 
+or approved, providing transparency and potentially reducing bias. 
+ Fraud Detection: XAI can explain why a transaction was flagged 
+as fraudulent, helping to identify potential issues and improve fraud 
+detection accuracy. 
+ 
+1.9 Digital forgery detection system 
+In today’s digitally-driven world, the authenticity of visual content 
+has become increasin gly difficult to verify. With the rapid development of image 
+editing software and AI -based manipulation tools, creating highly realistic and 
+undetectable digital forgeries has become more accessible than ever before. These 
+manipulated images and videos, of ten used maliciously, can mislead the public, 
+fabricate evidence,spread misinformation, and even pose threats to national security. 
+Digital forgery refers to the deliberate alteration of digital content to misrepresent  
+information. 
+8 
+=== PAGE 19 ===
+ 
+duplicated and pasted elsewhere splicing, where content from different images is 
+combined and deepfakes, where AI-generated faces or facial expressions are used to 
+deceive viewers. The growing sophistication of such manipulations has rendered. 
+To combat these challe nges, researchers have turned to digital forgery 
+detection systems that leverage advanced algorithms and machine learning 
+techniques to identify inconsistencies or traces of tampering in images and videos. 
+These systems analyze aspects such as lighting inc onsistencies, compression 
+artifacts, noise patterns, or pixel -level anomalies that may indicate manipulation. 
+While early detection systems relied on handcrafted features and rule-based analysis, 
+modern approaches increasingly utilize deep learning models,  which can learn 
+complex patterns and subtle clues from large datasets. However, achieving high 
+detection accuracy is only part of the solution. In many practical scenarios—such as 
+forensic investigations, journalism, and legal proceedings —users must also 
+understand why a piece of content is flagged as forged. 
+Therefore, recent developments have focused on combining forgery detection 
+with Explainable AI (XAI) to make the decision -making process of these systems 
+transparent and interpretable. This enhances user trust, facilitates auditing, and 
+enables better decision-making based on AI outputs. 
+Techniques 
+ 
+1. Image Forgery detection: 
+ 
+Copy-Move Forgery Detection (CMFD) 
+ 
+A region in the image is copied and pasted elsewhere. 
+9 
+=== PAGE 20 ===
+ 
+ 
+Techniques: 
+ 
+ Block-based: 
+ Divide image into overlapping blocks → compare blocks 
+using PCA, DCT, Zernike moments. 
+ Key point-based: 
+ Use SIFT, SURF, ORB to find and match key points. 
+ Matching: 
+ Lexicographic sorting, KD-trees, RANSAC for 
+geometric consistency. 
+Challenges: 
+ 
+ Post-processing (scaling, rotation) 
+ Compression noise 
+2. Image Splicing Detection 
+Combining two or more images into one. 
+ 
+Techniques: 
+ 
+● Edge Inconsistency: 
+• Analyze mismatched boundaries. 
+● Lighting Inconsistencies: 
+• Detect different light directions/shadows using 
+3D illumination estimation. 
+● Colour Filter Array (CFA) artifacts: 
+• CFA interpolation patterns can reveal forgeries. 
+10 
+=== PAGE 21 ===
+ 
+● Chromatic Aberration: 
+• Lens-induced colour fringing varies with camera; 
+inconsistency suggests tampering. 
+3. Image Resampling Detection 
+Identifies scaling, rotation, skewing. 
+ 
+Techniques: 
+ 
+• Fourier Domain Analysis: 
+ 
+Detect periodic patterns from interpolation. 
+ 
+• Radon Transform: 
+ 
+Reveal interpolation artifacts. 
+ 
+• EMD (Empirical Mode Decomposition): 
+To analyze modulated signals. 
+4. Deep Learning Techniques 
+• CNN-Based: 
+• Pixel-level forgery segmentation. 
+• Example: MesoNet, XceptionNet. 
+• GAN-Based Detection: 
+• Detect images generated by GANs. 
+• Use classifiers to find unnatural textures or frequency anomalies. 
+• Transfer Learning: 
+ Pretrained models (e.g., ResNet) fine-tuned on forgery datasets like 
+CASIA, CoMoFoD. 
+11 
+=== PAGE 22 ===
+ 
+5. Video Forgery Detection Techniques 
+Temporal Tampering 
+Frame Insertion, Deletion, Duplication 
+Techniques: 
+ 
+● Optical Flow Analysis: Sudden changes in motion vectors. 
+● P-Frame Inconsistencies: Temporal compression artifacts. 
+● Temporal CNN/RNN: Detect temporal irregularities using 
+sequences. 
+Deepfake Detection 
+ 
+Synthetically  generated faces/videos using GANs. 
+ 
+Techniques: 
+ 
+● Facial Inconsistencies: Blinking, head pose, eye reflections. 
+● Frequency Domain Analysis: GANs leave traces in frequency 
+spectrum. 
+● Audio-Video Inconsistencies: Lip sync mismatches. 
+● Deep Learning Models: XceptionNet, MesoNet, Temporal 
+CNNs. 
+6. Audio Forgery Detection 
+ 
+Splicing and Editing Detection 
+Techniques: 
+ MFCC (Mel-frequency cepstral coefficients): 
+ 
+Extract voice features; detect abrupt changes. 
+12 
+=== PAGE 23 ===
+ 
+ 
+ 
+● Spectrogram Comparison: 
+Visual representation of audio; detects tampering regions. 
+● Phase and Noise Analysis: 
+Background noise variations reveal editing. 
+7. Document Forgery Detection 
+Techniques: 
+● Metadata and Structure Analysis 
+● Analyze inconsistencies in PDF structure, timestamps, 
+andauthorshipfields. 
+● Signature Forgery Detection 
+● Dynamic (online) or static (offline)signature analysis. 
+● Deep learning to match handwriting patterns. 
+13 
+=== PAGE 24 ===
+ 
+ 
+CHAPTER 2 
+LITERATURE SURVEY 
+2.1 Detecting Deepfake Images Using Deep Learning Techniques and 
+Explainable AI Methods 
+Author: Wahidul Hasan Abir, Faria Rahman Khanam, Kazi Nabiul Alam 
+Year: 2023 
+Deepfake  detection  involves  the  use  of deep  learning techniques 
+and explainable AI methods to identify manipulated media. The integration of these 
+technologies presents both opportunities and challenges within the realm of artificial 
+intelligence. 
+Techniques 
+ 
+Deepfake detection primarily employs various deep learning architectures. 
+Notable methods include: 
+ 
+• Convolutional Neural Networks (CNNs): These are widely used 
+for image -based tasks due to their ability to capture spatial 
+hierarchies in images. 
+• Recurrent Neural Networks (RNNs): Effective for sequential 
+data, RNNs can analyze temporal patterns in video sequences. 
+• Generative Adversarial Networks (GANs): These networks are 
+significant in both creating and detecting deepfakes, as they involve 
+two competing networks the generator and the discriminator which 
+can enhance detection capabilities. 
+14 
+=== PAGE 25 ===
+ 
+Challenges 
+ 
+Despite the advancements in detection techniques, several challenges persist: 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Advantages 
+• Evolving Technology : As deepfake technology becomes more 
+sophisticated, detection methods must continuously adapt to keep 
+pace with novel manipulation techniques. 
+• Data Quality: The effectiveness of deep learning models heavily 
+relies on the quality of datasets used for training. Poor -quality or 
+biased datasets can lead to ineffective detection models. 
+• Ethical Considerations : The deployment of deepfake detection 
+systems raises ethical questions regarding privacy and the potential 
+for misuse of detection technologies. 
+ 
+The advantages of using deep learning for deepfake detection include: 
+ 
+• High Accuracy : Deep  learning models, particularly CNNs and 
+RNNs, have demonstrated significant improvements in accuracy 
+over traditional methods. 
+• Automated Feature Extraction: Unlike manual feature extraction, 
+deep learning models can automatically learn relevant features from 
+data, which enhances the detection process. 
+Disadvantages 
+ 
+However, there are also disadvantages associated with these techniques: 
+• Computational Resources: Deep learning models typically require 
+15 
+=== PAGE 26 ===
+ 
+ 
+16 Disadvantages:
+  Computational  Resources:  Deep  learning  models  typically  require  
+substantial  computational power and large datasets.
+  Lack   of   Explainability:   Many   deep   learning   models   operate  as  "
+black  boxes,"  making  it  difficult  to  understand  how  decisions  are
+made.  This  is where explainable AI methods become crucial.
+  Generalization  Issues: Detection  models  trained  on  specific  types  of
+deepfakes  may  fail  to  generalize  well  to  unseen  manipulation
+techniques.  Attackers  often  adapt  quickly,  creating  deepfakes  that  can
+bypass models trained on older datasets  or limited types of fakes.
+  Lack  of  Standardized  Benchmarks: The  absence  of  universally
+accepted  benchmarks  and  evaluation  criteria  for  deepfake  detection
+models  hampers  meaningful  comparison  and  progress  across  different
+approaches  and research efforts.
+  Adversarial  Attacks: Deepfake  detection  models  can  themselves  be
+targeted  by  adversarial  attacks, where  slight,imperceptible  modifications  to
+content  deceive  the  detection  system  into  misclassifying  it.
+   Scalability  in  Real-World  Applications :Scaling  deepfake
+detection  to  operate  efficiently  across  platforms  (e.g.,social  media)  with   vast
+volumes  of  content  remains  a  significant  challenge.
+=== PAGE 27 ===
+ 
+ 
+  
+ 
+     
+ 
+         
+ 
+  
+ 
+ 
+  
+         
+ 
+ 
+ 
+          
+ 
+ 
+17 
+2.2  A  Novel Framework for  Detection of Digital Face  Video  Manipulation 
+using Deep Learning
+Author:  Sanskriti  Chandra;  Shivam  Saxena;  Santosh  Kumar;  Mithilesh  Kumar 
+Chaube;  Srinivas K G;  Saeed Hamood Alsamhi
+Year: 2023
+  This paper focuses on the  detection of digital face video manipulation using
+advanced  deep  learning  techniques.  Digital  face  manipulation  includes  various
+methods  such  as  DeepFakes,  Face-Swap,  and  Face-2-Face,  which  have  increasingly
+become  sophisticated  and  pose  significant  threats  to  authenticity  in  digital  media.
+The framework aims to identify and classify  manipulated face images effectively,
+thereby addressing the decline in trust associated with digital content
+Technique
+  The  framework  utilizes  the  Efficient Net  learning  model,  which  is  known  for
+its  efficiency  and  accuracy  in  image  classification  tasks.  It  processes  manipulated
+faces  through  multiple  techniques,  including  the  Blaze-face  tracking  method  to
+locate  facial  images  and  pixel  coordinates  accurately.  This  allows  for  the
+identification  of  specific  types  of  manipulations  and  the  detection  of  tampered
+regions within the face images.
+=== PAGE 28 ===
+ 
+Additionally, other frameworks such as InceptionResNet -BiLSTM, which 
+combines a customized InceptionResNetV2 for frame -level feature extraction with 
+a Bidirectional Long -Short Term Memory (BiLSTM)  for temporal analysis, 
+enhancing detection across different ethnicities and lighting conditions 
+ 
+ 
+Challenges 
+ 
+• Variability in Manipulation Techniques: Different deepfake 
+generation techniques can produce videos with varying qualities and 
+characteristics, making it difficult for detection frameworks to 
+generalize across all types 
+• Real-world Conditions: Existing detection methods often struggle 
+under real -world scenarios where videos may undergo additional 
+processing or distortions that affect detection accuracy 
+• Synchronization of Audio and Video: Many current detection 
+methods focus solely on visual cues or audio cues independently, 
+neglecting the relationship between these modalities, which can lead to 
+missed detections 
+Advantages 
+ 
+• High Accuracy: The frameworks mentioned achieve significant 
+accuracy r ates, with some methods reporting over 90% accuracy in 
+detecting various types of deepfakes. 
+• Robustness to Manipulation Techniques: The integration of different 
+deep learning models allows for improved robustness against diverse 
+18 
+=== PAGE 29 ===
+ 
+• manipulation methods, enhancing the framework's effectiveness 
+ 
+• Real-time Detection Capabilities : Some proposed models aim to 
+incorporate real -time detection features, making them suitable for 
+immediate applications in security and forensics 
+Disadvantages 
+ 
+• Complexity of Implementation: The integration of multiple deep 
+learning architectures can lead to increased complexity in model 
+training and deployment, requiring more computational resources 
+• Dependence on Quality of Training Data: The performance of these 
+frameworks heavily relies on the quality and diversity of the training 
+datasets. Limited datasets may hinder the model's ability to generalize 
+effectively 
+• Potential for Evasion: As deepfake generation techniques evolve, so 
+too must detection methods; there is a risk that future deepfakes could 
+evade current detection mechanisms, necessitating ongoing research 
+and development. 
+ 
+ 
+2.3 Synthetic Content Detection in Deepfake Video using Deep Learning 
+Author: Kalicharan Jalui, Aditya Jagtap, Saloni Sharma 
+Year: 2022 
+ 
+Deepfake technology, which employs artificial intelligence (AI) and machine 
+learning techniques, has led to the creation of highly realistic but fabricated media, 
+19 
+=== PAGE 30 ===
+ 
+posing significant challenges in distinguishing genuine content from synthetic 
+alternatives. The detection of such content is critical in various domains, including 
+cybersecurity, politics, and media integrity. 
+Techniques 
+ 
+Detection methods for deepfake videos pr imarily utilize advanced deep 
+learning models. Key approaches include: 
+• Generative Adversarial Networks (GANs): These are commonly 
+used frameworks for both creating and detecting deepfakes. They 
+generate realistic images and videos by pitting two neural net works 
+against each other—one generating content and the other evaluating its 
+authenticity 
+• Convolutional Neural Networks (CNNs): CNNs are frequently 
+employed to analyze visual data for inconsistencies that might indicate 
+manipulation. They focus on spatial features of the media, making them 
+effective in spotting subtle artifacts 
+• Optical Flow -based Feature Extraction: This method extracts 
+temporal features by analyzing the motion between video frames, 
+which helps in classifying deepfake content more accurately 
+• Multi-modal Fusion Approaches: These combine various data types 
+(e.g., visual, auditory) to enhance detection accuracy and robustness 
+against adversarial attacks. 
+20 
+=== PAGE 31 ===
+ 
+Challenges 
+ 
+The field of deepfake detection faces several challenges: 
+ 
+ 
+• Evolving Algorithms : As deepfake generation techniques become 
+more sophisticated, detection methods must continually adapt to keep 
+pace with new tactics. 
+• Real-time Detection Needs: There is an increasing demand for 
+detection systems that can operate in rea l-time, which requires 
+innovative architectures and training strategies. 
+• Dataset Limitations: The effectiveness of detection algorithms heavily 
+relies on the quality and diversity of datasets used for training, which 
+can be a significant bottleneck. 
+Advantages 
+ 
+The application of deep learning techniques in deepfake detection offers 
+several benefits: 
+• High Accuracy: Advanced models can achieve impressive accuracy 
+rates in identifying manipulated content by leveraging large datasets 
+and complex algorithms 
+• Robustness: Multi-algorithm approaches can enhance resilience 
+against various forms of manipulation and adversarial attacks, 
+improving overall detection performance. 
+21 
+=== PAGE 32 ===
+ 
+Disadvantages 
+ 
+Despite their advantages, there are notable drawbacks to curr ent detection 
+methods: 
+. Resource Intensive : Many deep learning models require substantial 
+computational resources for training and inference, which may limit their 
+accessibility and deployment in real-world scenarios 
+• Scalability Issues: As the volume of synthetic media increases, scaling 
+detection systems to handle this influx remains a challenge. 
+ 
+2.4 Fusion of Handcrafted and Deep Features for Forgery Detection in Digital 
+Images 
+Author: Savita Walia, Krishan Kumar, Munish Kumar 
+ 
+Year:2021 
+ 
+The fusion of  handcrafted features and deep features represents a promising 
+approach in the detection of digital image forgeries. This method leverages the 
+strengths of both traditional image processing techniques and modern deep learning 
+models to enhance detection accuracy. 
+The proposed approach combines  handcrafted features, which are manually 
+designed based on specific  characteristics of images, with deep features  extracted 
+from deep learning models. For instance, one study utilizes a combination of 648-D 
+Markov-based features derived from the quaternion discrete cosine transform 
+22 
+=== PAGE 33 ===
+ 
+and 512-D feature vectors obtained from a pre-trained ResNet-18 model, resulting 
+in a comprehensive 1160-D feature vector for classification 
+Techniques 
+ 
+• Handcrafted Features: These are designed to capture specific image 
+characteristics, such as color distribution and texture patterns. 
+ 
+• Traditional methods often rely on these handcrafted features but can 
+struggle with feature selection and extraction efficiency. 
+• Deep Learning Features: Utilizes neural networks, like ResNet-18 or 
+MobileNet, to automatically learn complex patterns from large datasets. 
+These models have shown state -of-the-art performance in various 
+image classification tasks, achieving accuracies up to 98% for forgery 
+detection 
+• Fusion Technique: By combining both types of features, the system 
+can benefit from the robustness of deep learning while retaining the 
+interpretability of handcrafted features. This synergy enhances the 
+overall detection accuracy, pushing it closer to 100% in some cases 
+ 
+Challenges 
+ 
+• Computational Costs: Deep learning models often require significant 
+computational resources and time for training due to their complexity 
+and the high number of parameters involved. 
+• Feature Selection: In traditional methods, selecting the right 
+handcrafted features can be challenging and time -consuming, 
+especially when dealing with large datasets 
+23 
+=== PAGE 34 ===
+ 
+to maintain effectiveness. 
+• Adaptability: The rapid evolution of forgery techniques necessitates 
+continuous updates to both handcrafted and deep learning methods 
+ 
+ 
+Advantages: 
+ 
+ Higher Accuracy: The fusion approach has demonstrated improved 
+accuracy in detecting forgeries compared to using either method alone. 
+ Comprehensive Detection: By leveraging both handcrafted and deep 
+features, the system can effectively identify a wider range of forgery 
+types, including complex manipulations that may not be easily 
+detectable by one method alone. 
+Disadvantages 
+ 
+● Increased Complexity: The integration of two different techniques can 
+complicate the model architecture and the training process, making it 
+harder to implement and maintain. 
+● Resource Intensity: The need for both computational power and 
+extensive datasets for training deep learning models. 
+ 
+ 
+2.5 Deepfake Detection through Deep Learning 
+Author: Deng Pan, Li Sun, Rui Wang 
+Year: 2020 
+For example, one study reported an accuracy of 99.3% using a 
+combined feature vector approach 
+24 
+=== PAGE 35 ===
+ 
+Deepfake detection has become a critical area of research due to the rapid 
+advancement of  deep learning  technologies and the rise of synthetic media. This 
+response synthesizes insights based  on the provided abstracts, focusing on  the 
+content, techniques, challenges, advantages, and disadvantages associated with 
+deepfake detection. 
+Deepfake technology utilizes deep learning algorithms, 
+particularly Generative Adversarial Networks (GANs), to create hyper -realistic 
+images and videos that can be indistinguishable from genuine content. The detection 
+of these manipulated media is essential to mitigate risks associated with 
+misinformation, identity theft, and other cybercrimes. Various studies have reviewed 
+methods for detecting deepfakes, emphasizing the need for robust frameworks that 
+can handle the evolving nature of this technology. 
+Techniques 
+ 
+Several tec hniques have been proposed for deepfake detection, leveraging 
+different architectures of deep neural networks (DNNs), including: 
+• Convolutional Neural Networks (CNNs): Commonly used due to 
+their effectiveness in image processing tasks. Models like VGG16 and 
+EfficientNet are frequently referenced. 
+• Ensemble Learning: Techniques like  DeepSight combine multiple 
+classifiers to enhance detection accuracy, demonstrating superior 
+performance across various datasets. 
+• Hybrid Models: Some approaches integrate optimization techniques 
+such as Particle Swarm Optimization (PSO) and Genetic Algorithms . 
+25 
+=== PAGE 36 ===
+ 
+Challenges 
+ 
+● Rapid Evolution of Deepfake Techniques: As deepfake generation 
+methods become more sophisticated, detection models must 
+continuously adapt to new manipulation techniques. 
+● High Demand for Accuracy: Achieving high precision in identifying 
+deepfakes is critical, given their potential to deceive individuals and 
+manipulate information. 
+● Diverse Applications of Deepfakes: The use of deepfakes in var ious 
+contexts, from entertainment to malicious activities, complicates 
+detection efforts. 
+Advantages 
+ 
+● High Accuracy: Advanced models have shown impressive detection 
+rates, with some achieving accuracies over 95%. 
+● Real-time Detection Capabilities: Innovative frameworks allow for 
+real-time analysis of multimedia content, which is crucial in fast-paced 
+digital environments. 
+Disadvantages 
+ 
+● Resource Intensive: Training deep learning models can be 
+computationally expensive and time-consuming. 
+● Vulnerability to New Techniques : As deepfake creation methods 
+evolve, existing detection models may struggle to keep up, leading to 
+potential failures in identifying new types of manipulations. 
+26 
+=== PAGE 37 ===
+ 
+CHAPTER 3 
+ 
+PROBLEM DEFINITION 
+ 
+3.1 PROBLEM STATEMENT 
+ 
+With the rapid advancement of technology, digital forgeries 
+particularly in the form of manipulated images, altered documents, and 
+deepfake videos have become increasingly sophisticated and widespread. 
+These forgeries pose serious threats to personal sec urity, institutional trust, 
+and the authenticity of information disseminated through digital platforms. 
+Identity documents such as Aadhaar cards and deepfake videos targeting 
+individuals or organizations are especially vulnerable, often leading to 
+financial fraud, misinformation, and reputational damage. Traditional 
+detection methods often lack the capability to keep up with the evolving 
+complexity of digital forgery techniques. Additionally, most deep learning 
+models, although effective, operate as "black boxes," offering little to no 
+transparency in how they reach their conclusions. 
+This lack of interpretability limits trust in automated forgery detection 
+systems. Thus, there is a critical need for an intelligent, accurate, and 
+explainable digital forgery detection system that can not only classify media 
+as real or fake but also provide clear, understandable justifications for its 
+decisions. 
+27 
+=== PAGE 38 ===
+ 
+3.2 EXISTING SYSTEM 
+ 
+Current forgery detection methods include a range of traditional and machine 
+learning-based techniques, typically characterized by: 
+Manual Inspection: 
+● Experts visually examine documents, images, or videos for signs of 
+manipulation. 
+● This process is subjective, time -consuming, and not scalable for large 
+datasets. 
+Traditional Machine Learning Approaches: 
+● Hand-crafted feature extraction (such as analyzing noise patterns, 
+compression artifacts, or inconsistencies in metadata) combined with 
+classification algorithms like SVM or decision trees. 
+● These methods often fail when forgeries become more sophisticated or 
+when applied to different types of media. 
+Deep Learning Models: 
+● Some existing systems use Convolutional Neural Networks (CNNs) to 
+automate forgery detection. 
+● However, these models typically function as "black boxes," making it 
+difficult for users to understand how and why a particular decision was 
+made. 
+● Lack of explainability reduces user trust and complicates legal 
+validation where transparent evidence is needed. 
+28 
+=== PAGE 39 ===
+ 
+DRAWBACKS 
+ 
+Limited to specific types of forgery or media. 
+ 
+● Lack of cross-media (image and video) detection capabilities. 
+● No meaningful explanations or interpretations of model decisions. 
+● Vulnerable to new and evolving forgery techniques like deepfakes. 
+ 
+ 
+3.3 PROPOSED SYSTEM 
+ 
+The proposed system addresses these  limitations by developing a Deep 
+Learning-based Digital Forgery Detection System using Explainable AI (XAI) 
+techniques. The system is designed with the following key features: 
+● Deep Learning-Based Classification: 
+ 
+● Utilizes a pre-trained ResNet-50 model and a custom Convolutional 
+Neural Network (CNN) architecture. 
+● These models are trained to classify whether a given document image 
+(e.g., Aadhaar card) or a video (e.g., deepfake content) is genuine or 
+fake. 
+● Explainable AI Integration: 
+ 
+● Implements SHAP (SHapley Additive exPlanations), a powerful XAI 
+technique that highlights the key features or regions in the input that 
+contributed to the model’s decision. 
+29 
+=== PAGE 40 ===
+ 
+● This allows end-users to visually and quantitatively understand why a 
+document or video was classified as fake or authentic. 
+● Dataset Utilization: 
+ 
+● Trains and tests the system using two curated datasets: 
+ 
+● Aadhaar Card Images Dataset for document forgery detection. 
+ 
+● Small-Scale Deepfake Forgery Video Dataset for video manipulation 
+detection. 
+● Ensures the model learns to detect forgery patterns across different types of 
+media. 
+● Enhanced Decision Interpretability: 
+ 
+● The system not only classifies the input but also provides a transparent, 
+interpretable explanation for each prediction. 
+● This feature builds greater trust among users, regulators, and institutions that 
+rely on digital authentication. 
+Advantages of the Proposed System: 
+ 
+● Dual capability to handle both image and video forgeries. 
+ 
+● High classification accuracy with deep learning models. 
+ 
+● Explainability that improves user trust and makes the system suitable for legal 
+and official verification processes. 
+30 
+=== PAGE 41 ===
+ 
+CHAPTER 4 
+SYSTEM STUDY 
+4.1 FEASIBILITY STUDY 
+ 
+While the development of any computer -based system may appear feasible 
+under the assumption of unlimited resources and infinite time, real-world scenarios 
+often impose significant limitations. Project teams are typically constrained by 
+limited budgets, tight schedules, and scarce technical resources. As a result, it 
+becomes essential t o evaluate a project’s feasibility at the earliest stage of 
+development. 
+Conducting a feasibility study helps identify potential issues before significant 
+resources are invested. It ensures that the proposed system is practical, achievable, 
+and aligned with organizational goals. This early analysis can prevent the misuse of 
+manpower, financial resources, and avoid professional setbacks that could result 
+from a poorly planned project. 
+A feasibility study is essentially an evaluation of a system proposal in terms 
+of its : 
+● Workability, 
+ 
+● Impact on the organization, 
+ 
+● Ability to fulfill user requirements, and 
+ 
+● Efficient utilization of resources. 
+31 
+=== PAGE 42 ===
+ 
+For any application to move forward into the development phase, it must first 
+undergo a thorough feasibility assessment. Feasibility studies are closely related to 
+risk analysis: the greater the risk, the lower the probability of delivering a successful 
+and quality system. 
+In this project, the following three major types of feasibility were carefully 
+analyzed: 
+1. Technical Feasibility. 
+ 
+2. Operational Feasibility. 
+ 
+3. Economic Feasibility. 
+ 
+4.1.1 Technical Feasibility 
+ 
+Technical feasibility examines whether the technology required for system 
+development is available, reliable, and suitable. It includes the assessment  of 
+hardware, software, development tools, and the technical expertise of the 
+development team. 
+A system might be technically possible to develop, but it may demand advanced 
+infrastructure or extensive modifications that increase complexity and cost. For this 
+project, the system was designed with minimal requirements to ensure compatibility 
+with existing infrastructure, reducing the need for additional resources. 
+Therefore, the project is technically feasible with the available tools and 
+knowledge. It can be implemented efficiently without requiring significant 
+technological upgrades. 
+32 
+=== PAGE 43 ===
+ 
+4.1.2 Operational Feasibility 
+ 
+Operational feasibility evaluates how well the proposed system will perform in 
+the actual working environment. It determines whether the  system can solve 
+identified problems and meet the needs of end-users. 
+The proposed system aims to automate existing manual processes, reduce human 
+error, and improve the standard of information processing and presentation. It 
+enhances the overall efficien cy of operations and supports user productivity. The 
+design incorporates feedback from the requirement analysis phase, ensuring a user- 
+friendly and functional system. 
+Thus, the system is operationally feasible and can be seamlessly integrated into 
+the current organizational processes. 
+4.1.3 Economic Feasibility 
+ 
+Economic feasibility assesses whether the benefits derived from the system 
+justify the investment required. It involves a cost -benefit analysis that compares 
+expected gains with associated development and operational costs. 
+In this case, the majority of technologies used are open-source or freely available, 
+which significantly lowers the cost of development. Only a few components required 
+customization or purchase. The system is projected to save costs in the long term by 
+automating tasks, reducing manual labor, and increasing overall efficiency. 
+The economic analysis confirms that the system is financially viable and presents 
+a cost-effective solution compared to the existing manual processes. 
+33 
+=== PAGE 44 ===
+ 
+CHAPTER 5 
+SYSTEM REQUIREMENTS AND SPECIFICATION 
+5.1. HARDWARE REQUIREMENTS 
+Processor : Intel i5 11th Generation 
+RAM : 8GB 
+Hard Disk : 500 GB 
+Input Devices : Keyboard and mouse 
+Output Devices : Monitor 
+5.2. SOFTWARE REQUIREMENTS 
+Operating system : Windows 11 
+Front-End : EJS 
+Back-End : MySQL 
+ 
+Framework : Tensorflow, Express.JS 
+Language : Node.JS, Python. 
+34 
+=== PAGE 45 ===
+ 
+5.2.1 SOFTWARE DESCRIPTION: 
+FRONT-END: 
+EJS(Embedded JavaScript): 
+EJS is used as the front -end templating engine in this project. It allows HTML 
+pages to include dynamic content by embedding Java into the markup. This 
+makes it easy to generate web pages that update based on server -side data, 
+improving user interactivity and rendering efficiency. 
+MySQL: 
+MySQL serves as the back -end database system. It is a widely used relational 
+database that stores, organizes, and manages data in structured tables. In this 
+project, MySQL handles data storage, retrieval, and manipulation, enabling 
+smooth communication between the application and its database. 
+TensorFlow: 
+TensorFlow is a machine learning framework used for developing, training,and 
+deploying AI models. It is primarily used in this project to handle tasks involving 
+data analysis, pattern recognition, or prediction. 
+Express.js: 
+Express.js is a web framework built on Node.js that facilitates the creation of web 
+servers and APIs. It simplifies server-side development by providing tools for 
+routing, middleware integration, and requ est handling, making it  easier to 
+manage the application’s backend logic. 
+35 
+=== PAGE 46 ===
+ 
+Node.js: 
+Node.js  is  a  JavaScript  runtime  environment  that  allows developers 
+to run JavaScript on the server side. In this project, Node.js is used to build 
+scalable,event-driven backend services that support real-time data processing 
+and 
+client-server communication. 
+Python: 
+Python is a versatile programming language used primarily in this project for 
+machine learning and data processing. It works closely with TensorFlow and 
+offers a wide range of libraries and tools, making it ideal for tasks involving 
+data analysis, model training, and automation. 
+Popular ML/DL Libraries 
+ 
+ TensorFlow: For building and training deep learning models. 
+ Keras: Simplified interface for TensorFlow. 
+ PyTorch: Alternative deep learning framework with 
+dynamic computation graphs. 
+ scikit-learn: For traditional machine learning algorithms. 
+Automating Tasks 
+ File operations (e.g., batch renaming, directory scanning). 
+ Dataset formatting and cleaning. 
+ Image preprocessing workflows. 
+Web and System Interaction 
+ OS Module: Interact with the file system. 
+ subprocess: Execute external commands. 
+ Selenium / BeautifulSoup: Web scraping for data gathering. 
+36 
+=== PAGE 47 ===
+ 
+CHAPTER 6 
+SYSTEM DESIGN 
+6.1 SYSTEM ARCHITECTURE 
+The architecture diagram describes the overall function of the project. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig 6.1 System Architecture 
+37 
+=== PAGE 48 ===
+ 
+6.2 DATAFLOW DIAGRAM 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Fig 6.2 Dataflow diagram 
+38 
+=== PAGE 49 ===
+ 
+6.3 UML DIAGRAM 
+ 
+6.3.1 USECASE DIAGRAM 
+ 
+Use case diagrams are referred to as behaviour’s diagrams used to 
+describe a set of actions (use cases) that some system or systems (subject) 
+should or can perform in collaboration with one or more external users of the 
+system (actors).A use case is a methodol ogy used in system analysis to 
+identify, clarify, and organize system requirements. 
+ 
+39 
+=== PAGE 50 ===
+ 
+ 
+ 
+ 
+ 
+Fig.6.3 USE CASE DIAGRAM 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+40 
+=== PAGE 51 ===
+  
+6.3.2 CLASS DIAGRAM 
+A class diagram in the Unified Modelling Language (UML) is a type of 
+static structure diagram that describes the structure of a system by showing a 
+system’s classes, their attributes operations (or methods), and the relationships 
+among objects. The class diagram is the main building block of object oriented 
+modelling of the systematic of the application, and for detailed modeling 
+translating the models into programming code. Class diagrams can also be 
+used for data modelling. The classes in a class diagram represent boy the main 
+elements, interactions in the applications, and the classes to be programmed. 
+ 
+ 
+Fig 6.4 Class Diagram 
+41 
+=== PAGE 52 ===
+ 
+6.3.3 SEQUENCE DIAGRAM 
+A sequence diagram is an interaction diagram that shows how objects 
+operate with one another and in what order. It is a construct of a message 
+sequence chart. A sequence diagram shows object interactions arranged in 
+time sequence. It depicts the objects and classes involved in the scenario and 
+the sequence of messages exchanged between the objects needed to carry out 
+the functionality of the scenario. Sequence diagrams are typically associated 
+with use case realizations in the logical view of the system under development. 
+Sequence diagrams are sometimes called event diagrams or event scenario. 
+ 
+ 
+Fig 6.5 Sequence Diagram 
+42 
+=== PAGE 53 ===
+ 
+6.3.4 COLLABORATION DIAGRAM 
+ 
+A collaboration diagram, also called a communication diagram or interaction 
+diagram, is an illustration of the relationships and interactions among software 
+objects in the Unified Modeling Language (UML).The concept is  more than a 
+decade old although it has been refined as modeling paradigms have evolved. 
+ 
+ 
+ 
+Fig 6.6 Collaboration diagram 
+43 
+=== PAGE 54 ===
+ 
+CHAPTER 7 
+SYSTEM IMPLEMENTATION 
+7.1 SYSTEM DESCRIPTION 
+ 
+System implementation is the stage in the project where the theoretical design 
+is turned into a working system. The most critical stage is achieving a successfully 
+system and in giving confidence on the new system for the user that it will work 
+efficiently and effectively. 
+7.2 MODULES 
+● Data Collection. 
+● Dataset 
+● Data Preparation 
+● Model Selection 
+● Model Training and Explainability 
+● Analysis and Prediction 
+● Accuracy on Test Set 
+● Saving the Trained Model 
+ 
+ 
+7.2.1. Data Collection 
+ 
+It is essential for acquiring the datasets necessary for training and testing 
+deep learning models designed to detect digital forgeries. This involves 
+gathering two key types of datasets: 
+1. Aadhaar Card Images Dataset: This dataset contains a collection 
+44 
+=== PAGE 55 ===
+ 
+of both real and digitally forged  Aadhaar card images. The forged 
+images may exhibit various forms of tampering, such as altered text, 
+swapped photos, or manipulated QR codes, making them ideal for 
+training models to identify forgery indicators. The dataset should 
+encompass a variety of forgery types to ensure comprehensive 
+model performance. 
+2. Deepfake Video Dataset: This dataset includes videos featuring AI- 
+generated deepfake faces, where the faces are synthesized or 
+manipulated using deep learning techniques. These videos are 
+critical for training models to identify instances where faces or other 
+elements in the video frames have been altered, enabling accurate 
+forgery detection. 
+ 
+ 
+7.2.2. Balanced dataset design 
+This module provides crucial insights into the datasets used for training 
+and evaluating deep learning models in digital forgery detection. The Aadhaar 
+Document Image Dataset consists of two classes: Real and Forged. The Real 
+class contains authentic Aadhaar card images, while the Forged class includes 
+tampered images where elements like text, photos, or QR codes have been 
+altered. These images are typically in formats like JPEG or PNG, and the 
+dataset is used primarily for document forgery detection, where the model 
+learns to distinguish between genuine and manipulated documents. The 
+Small-Scale Deepfake Video Dataset, on the other hand, is divided into Real 
+and Fake classes. The Real class features original video content, while the 
+Fake class includes videos where faces or other visual elements have been 
+45 
+=== PAGE 56 ===
+ 
+altered using deepfake techniques. These videos are often in MP4 or AVI  
+format and are used to train models for deepfake face and video detection. To 
+ensure fairness and accuracy during training, it’s essential that both datasets 
+have balanced classes, with an equal number of real and forged samples. This 
+balance helps prevent bias and allows the model to effectively learn to identify 
+both real and fake content. 
+7.2.3. Data Preparation 
+ 
+It is a critical step in preparing raw data for training deep learning 
+models for digital forgery detection. It begins with image and video pre - 
+processing, where all images are resized to a uniform dimension (e.g., 
+224x224 pixels) to ensure consistency and compatibility with the model 
+architecture, such as ResNet-50. Additionally, pixel values are normalized to 
+a range of 0 to 1, improving the e fficiency of the model's learning process. 
+For video data, individual frames are extracted (typically one frame per 
+second) and treated as separate image samples, allowing the model to analyse 
+video content frame by frame and detect alterations like deepfakes. 
+To enhance the model's ability to generalize and avoid overfitting, data 
+augmentation techniques are employed. These include transformations like 
+flipping, rotating, cropping, and adjusting the brightness or contrast of the 
+images. Such augmentation increases the diversity of the dataset by creating 
+variations of the original data, enabling the model to learn more robust and 
+invariant features. 
+46 
+=== PAGE 57 ===
+ 
+Finally, the dataset is split into three subsets: training, validation, and 
+test sets. Ty pically, 70% of the data is used for training, where the model 
+learns patterns from the data; 15% is reserved for validation to fine-tune hyper 
+parameters and evaluate the model's performance during training; and the 
+remaining 15% is used as a test set to assess how well the model generalizes 
+to unseen data. This approach ensures the model's robustness and prevents it 
+from being biased or overfitted to specific samples in the dataset. 
+7.2.4. Model Selection: 
+In this project, the focus is on two powerful models: Pre-trained 
+ResNet-50 and a custom Convolutional Neural Network (CNN) 
+architecture. 
+ResNet-50 model is a deep convolutional neural network that is pre - 
+trained on large -scale datasets like ImageNet, making it highly effective at 
+extracting complex features from images. By leveraging transfer learning, 
+ResNet-50 can be fine -tuned on the forgery detection task, significantly 
+reducing training time while still maintaining high performance. Its residual 
+learning mechanism allows for deeper networks without the common problem 
+of vanishing gradients, making it ideal for intricate image analysis tasks like 
+forgery detection. 
+On the other hand, the CNN architecture is a simpler, custom -built 
+model designed specifically for this task. It consists of layers of convolutional 
+filters that learn spatial hierarchies of features, followed by pooling layers and 
+fully connected layers. While less complex than ResNet-50, this architecture 
+47 
+=== PAGE 58 ===
+ 
+can be effective in cases where a more lightweight model is preferred or when 
+transfer learning is not utilized. The combination of these two models allows 
+for a robust evaluation of performance, with ResNet-50 offering state-of-the- 
+art accuracy and the custom CNN providing insights into the effectiveness of 
+simpler models in forgery detection. 
+7.2.5. Model Training and Explainability 
+ 
+It focuses on training the deep learning models and integrating 
+Explainable AI (XAI) techniques to enhance the interpretability of the model's 
+predictions. During the training process, the model is trai ned over multiple 
+epochs, where each epoch involves updating the model’s weights based on the 
+error between the predicted and actual labels. The learning rate controls the 
+size of these weight updates, and a suitable learning rate is selected to balance 
+convergence speed and accuracy. The optimizer (such as Adam or SGD) 
+helps minimize the loss function by adjusting the weights, and its choice 
+significantly influences the model's ability to learn efficiently and avoid 
+overfitting or underfitting. 
+To ensure that the model's decisions can be understood and trusted, 
+SHAP (SHapley Additive exPlanations) is integrated into the training 
+pipeline. SHAP is a powerful tool from game theory that explains the output 
+of machine learning models by attributing ea ch feature’s contribution to the 
+final prediction. It provides a clear and quantitative understanding of how 
+different features (e.g., specific regions in an image) influence the model’s 
+decision. This is particularly valuable for tasks like forgery detection, where 
+48 
+=== PAGE 59 ===
+ 
+it is crucial to not only classify an image as real or fake but also to understand 
+which parts of the image are responsible for the prediction. 
+Using SHAP visualizations, such as heatmaps or summary plots, the 
+model’s predictions can be explained in a way that is accessible to non - 
+experts. These visualizations highlight which areas of an image or video frame 
+contributed most to the model's decision, offering transparency and making 
+the model’s reasoning more interpretable. This combination of robust training 
+and explainability helps build trust in the model’s outputs, making it a more 
+reliable tool for detecting digital forgeries. 
+7.2.6. Analysis and Prediction 
+After training the model, it is evaluated on the validation and test sets 
+to assess its ability to generalize to new, unseen data. This evaluation involves 
+both quantitative and visual comparisons between real and fake predictions. 
+Quantitative analysis includes metrics such as accuracy, precision, recall, and 
+F1-score, which provide insights into the model’s overall performance and its 
+effectiveness in distinguishing between real and forged content. Visual 
+analysis, on the other hand, involves generating output that clearly shows the 
+model's predictions on images or videos, such as labeling them as real or fake 
+and displaying these results alongside the input data. 
+Additionally, this module incorporates explainable outputs that 
+leverage techniques like SHAP to highlight the specific forgery regions in 
+the images or videos. These visualizations mark the areas of the content that 
+were most influential in the model’s prediction, providing a clear, 
+49 
+=== PAGE 60 ===
+ 
+interpretable explanation of why the model classified an image or video as 
+real or fake. This transparency is crucial, particularly in sensitive applications 
+like document verification and deepfake detection, as it allows users to 
+understand which features or areas were detected as tampered or manipulated. 
+Together, the quantitative and explainable outputs not only show the model's 
+performance but also enhance trust and accountability in its predictions. 
+7.2.7. Accuracy on Test Set: 
+ 
+This module focuses on evaluating the final performance of the trained 
+models on the test dataset, which consists of unseen data that the model has 
+not encountered during training. The model’s performance is assessed using 
+several key performance metrics, including accuracy, precision, recall, and 
+F1-score. Accuracy measures the overall percentage of correct predictions, 
+while precision and recall give a deeper understanding of the model's ability 
+to correctly identify forged content. Precision refers to the proportion of true 
+positives (correctly identified fakes) among all positive predictions, while 
+recall measures the model's ability to identify all actual forged instances. The 
+F1-score, which is the harmonic mean of precision and recall, provides a 
+balanced evaluation of the model's performance, especially in situations 
+where the data is imbalanced. 
+Additionally, a comparison between the CNN and ResNet-50 models 
+is conducted to assess which architecture performs better on the forgery 
+50 
+=== PAGE 61 ===
+ 
+detection task. This comparison involves analyzing the performance of each 
+model using the metrics mentioned above, offering insights into whether the 
+complexity and depth of ResNet -50 lead to a significant improvement in 
+accuracy and other metrics over the simpler custom CNN architecture. 
+Finally, a confusion matrix and classification report are used to 
+provide a more detailed evaluation of the models. The confusion matrix 
+visualizes the counts of true positives, true negatives, false positives, and false 
+negatives, allowing for a clear understanding of how well the model 
+distinguishes between real and forged content. The classification report 
+summarizes precision, recall, and F1 -score for each class (real vs. fake), 
+offering a comprehensive view of the model's performance across both 
+classes. This module ensures a thorough evaluation of the model’s 
+effectiveness, helping to identify areas for improvement  and inform 
+deployment decisions. 
+7.2.8. Saving the Trained Model: 
+ 
+It is crucial for ensuring that the trained deep learning model can be 
+used for future predictions and real -world applications. After the model has 
+been trained and evaluated, it is saved in a fo rmat that allows it to be easily 
+loaded and used without retraining. This is typically done by saving the model 
+architecture, weights, and training configuration to a file, such as a .h5 or .pth 
+file, depending on the framework used. Once saved, the model can be reloaded 
+at any time, enabling users to perform predictions on new, unseen data without 
+needing to retrain the model from scratch. 
+51 
+=== PAGE 62 ===
+ 
+Additionally, this module focuses on deploying a demo user interface 
+(UI) that allows users to interact with the model and make predictions in a 
+user-friendly manner. The demo UI provides a platform where users can 
+upload images or videos, and the model will output whether the content is real 
+or fake, alongside any relevant explainable  AI visualizations (such as SHAP 
+heat maps) that highlight the areas of the content responsible for the model's 
+decision. This interface is typically designed to be simple and intuitive, 
+allowing non-technical users to leverage the power of the deep learning model 
+in a practical , accessible way. By integrating the model into a deployable 
+interface, the system can be used effectively for real-time forgery detection in 
+various applications, from document verification to deepfake detection. 
+52 
+=== PAGE 63 ===
+ 
+CHAPTER 8 
+TESTING 
+Testing refers to  the process of evaluating something to assess its 
+quality, functionality, or performance.  It can involve examining knowledge, 
+skills, or the effectiveness of a product or system. In software development, 
+testing verifies that software meets requirements and is free from defects. 
+Testing is the process of executing a program with the intent of finding 
+errors. 
+8.1 TESTING OBJECTIVES 
+ 
+The Digital Forgery Detection project aims to address the growing 
+concern of manipulated content such as altered identity documents and 
+deepfake videos by leveraging Deep Learning and Explainable AI (XAI). The 
+project’s core methodology combines a pre -trained ResNet-50 model and a 
+custom Convolutional Neural Network (CNN) to classify images and videos 
+as real or fake. By employing XAI techniques, specifically SHAP (SHapley 
+Additive exPlanations) , the model not only detects forgeries but also 
+provides explanations for its predictions, ensuring interpretability and 
+transparency in decision-making. 
+The project uses two c ritical datasets: the Aadhaar Card Images 
+Dataset, which contains real and forged identity documents, and the Small- 
+Scale Deepfake Forgery Video Dataset , which includes deepfake videos 
+designed to deceive viewers. The CNN model is specifically trained on these 
+53 
+=== PAGE 64 ===
+ 
+datasets, with a focus on ensuring accurate detection of image forgeries and 
+providing clear, understandable explanations for the model's predictions. 
+The testing objectives of the project include evaluating the 
+effectiveness of the trained models on unseen data, comparing the 
+performance of CNN and ResNet -50 models, and assessing the model’s 
+ability to generalize across different types of forgery. Key performance 
+metrics, such as accuracy, precision, recall, and F1-score, will be used to 
+measure the models' effectiveness. Furthermore, visual and quantitative 
+comparisons will be made to demonstrate how well the models distinguish 
+real from fake content, with additional focus on the ability to explain the 
+forgery detection decisions using SHAP visualizations. The ultimate goal is 
+to provide a robust, explainable forgery detection system that can protect 
+individuals and organizations from the threats posed by manipulated digital 
+content, particularly deepfake videos. 
+8.2 LEVELS OF TESTING 
+ 
+In order to uncover the error present in different phases we have the 
+concept of levels of testing. 
+8.2.1 Black-box testing 
+ 
+It is carried out to test functionality of the program. It is also 
+called Behavioural testing. The tester in this case, has a set of input 
+values and respective desired results. On providing input, if the output 
+matches with the desired results, the program is tested ok, and 
+problematic otherwise. 
+54 
+=== PAGE 65 ===
+ 
+In this testing method, the design and structure of the code are 
+not known to the tester, and testing engineers and end users conduct 
+this test on the software. 
+ 
+ 
+Black-box testing techniques: 
+ 
+● Equivalence class - The input is divided into similar classes. If one 
+element of a class passes the test, it is assume d that all the class is 
+passed. 
+● Boundary values  - The input is divided into higher and lower end 
+values. If these values pass the test, it is assumed that all values in 
+between may pass too. 
+● Cause-effect graphing  - In both previous methods, only one input 
+value at a time is tested. Cause (input) Effect (output) is a testing 
+technique where combinations of input values are tested in a systematic 
+way. 
+● Pair-wise Testing - The behaviour of software depends on multiple 
+parameters. In pairwise testing, the multiple parameters are tested pair- 
+wise for their different values. 
+● State-based testing - The system changes state on provision of input. 
+These systems are tested based on their states and input. 
+8.2.2. White-box testing 
+ 
+It is conducted to test program and its implementation, in order to 
+improve code efficiency or structure. It is also known as structural testing. 
+55 
+=== PAGE 66 ===
+ 
+In this testing method, the design and structure of the code are known 
+to the tester. Programmers of the code conduct this test on the code. 
+ 
+ 
+White-box testing techniques: 
+ 
+● Control-flow testing - The purpose of the control -flow testing to set 
+up test cases which covers all statements and branch conditions. The 
+branch conditions are tested for both being true and false, so that all  
+statements can be covered. 
+● Data-flow testing - This testing technique emphasis to cover all the 
+data variables included in the program. It tests where the variables were 
+declared and defined and where they were used or changed. 
+8.2.3 Unit Testing 
+ 
+While coding,  the programmer performs some tests on that unit of 
+program to know if it is error free. Testing is performed under white -box 
+testing approach. Unit testing helps developers decide that individual units of 
+the program are working as per requirement and are error free. 
+8.2.4 Integration Testing 
+ 
+Even if the units of software are working fine individually, there is a 
+need to find out if the units if integrated together would also work without 
+errors. For example, argument passing and data updation etc. 
+56 
+=== PAGE 67 ===
+ 
+8.2.5 System Testing 
+ 
+The software is compiled as product and then it is tested as a whole. 
+This can be accomplished using one or more of the following tests: 
+ 
+● Functionality testing - Tests all functionalities of the software against 
+the requirement. 
+● Performance testing - This test proves how efficient the software is. 
+It tests the effectiveness and average time taken by the software to do 
+desired task. Performance testing is done by means of load testing and 
+stress testing where the software is put un der high user and data load 
+under various environment conditions. 
+● Security & Portability - These tests are done when the software is 
+meant to work on various platforms and accessed by number of 
+persons. 
+ 
+8.2.6 Acceptance Testing 
+ 
+When the software is ready to hand over to the customer it has to go 
+through last phase of testing where it is tested for user -interaction and 
+response. This is important because even if the software matches all user 
+requirements and if user does not like the way it appears or works,  it may be 
+rejected. 
+● Alpha testing - The team of developer themselves perform alpha 
+testing by using the system as if it is being used in work environment. 
+57 
+=== PAGE 68 ===
+ 
+They try to find out how user would react to some action in software 
+and how the system should respond to inputs. 
+ 
+● Beta testing - After the software is tested internally, it is handed over 
+to the users to use it under their production environment only for testing 
+purpose. This is not as yet the delivered product. Developers expect that 
+users at this stage will bring minute problems, which were skipped to 
+attend. 
+58 
+=== PAGE 69 ===
+ 
+CHAPTER 9 
+SAMPLE CODE 
+9.1 Training 
+ 
+import tensorflow as tf 
+ 
+from tensorflow.keras.applications import ResNet50 
+from tensorflow.keras.models import Sequential 
+from tensorflow.keras.layers import Flatten, Dense, Dropout 
+import os 
+IMG_SIZE = (224, 224) 
+ 
+BATCH_SIZE = 32 
+ 
+AUTOTUNE = tf.data.AUTOTUNE 
+ 
+# Dataset path 
+DATA_DIR = "dataset" 
+# contains /real and /fake subfolders 
+# Load dataset using tf.data 
+train_ds = tf.keras.utils.image_dataset_from_directory( 
+DATA_DIR, 
+59 
+=== PAGE 70 ===
+ 
+validation_split=0.2, 
+subset="training", 
+seed=42, 
+image_size=IMG_SIZE, 
+batch_size=BATCH_SIZE, 
+label_mode="binary" 
+) 
+ 
+val_ds = tf.keras.utils.image_dataset_from_directory( 
+DATA_DIR, 
+validation_split=0.2, 
+subset="validation", 
+seed=42, 
+image_size=IMG_SIZE, 
+batch_size=BATCH_SIZE, 
+label_mode="binary" 
+) 
+ 
+# Prefetch for performance 
+60 
+=== PAGE 71 ===
+ 
+train_ds = 
+train_ds.cache().shuffle(1000).prefetch(buffer_size=AUTOTUNE) 
+val_ds = val_ds.cache().prefetch(buffer_size=AUTOTUNE) 
+# Normalize pixel values to [0, 1] 
+ 
+normalization_layer = tf.keras.layers.Rescaling(1./255) 
+ 
+train_ds = train_ds.map(lambda x, y: (normalization_layer(x), y)) 
+val_ds = val_ds.map(lambda x, y: (normalization_layer(x), y)) 
+# Load base model (ResNet50) 
+ 
+resnet = ResNet50(weights='imagenet', include_top=False, 
+input_shape=(*IMG_SIZE, 3)) 
+resnet.trainable = False # freeze pretrained layers 
+# Build model 
+model = Sequential([ 
+resnet, 
+Flatten(), 
+ 
+Dense(256, activation='relu'), 
+Dropout(0.5), 
+Dense(1, activation='sigmoid') 
+61 
+=== PAGE 72 ===
+  
+ 
+ 
+ 
+   
+ 
+  
+ 
+ 
+ 
+   
+ 
+      
+ 
+   
+ 
+    
+   
+  
+ 
+  
+62 
+])
+model.compile(optimizer='adam',loss='binary_crossentropy',
+metrics=['accuracy'])
+#  Train  model
+model.fit(train_ds,  validation_data=val_ds,  epochs=10)
+# Save  model
+model.save("models/model_tfdata.h5")
+9.2  Prediction  Server
+from  flask  import  Flask,  request,  jsonify,  render_template
+import tensorflow as tf
+from  PIL  import  Image
+import numpy as np
+import io
+from  utils  import  preprocess_image,  get_shap_explanation
+app = Flask(  name  )
+model  =  tf.keras.models.load_model("models/image_model_tfdata.h5")
+IMG_SIZE = (224, 224)
+def  preprocess_image(image_bytes):
+=== PAGE 73 ===
+ 
+img = Image.open(io.BytesIO(image_bytes)).convert('RGB') 
+img = img.resize(IMG_SIZE) 
+img_array = tf.keras.preprocessing.image.img_to_array(img) 
+img_array = tf.expand_dims(img_array, 0) # Add batch dimension 
+img_array = img_array / 255.0 # Normalize 
+return img_array 
+@app.route("/") 
+def home(): 
+return render_template("index.html") 
+ 
+ 
+ 
+@app.route("/predict", methods=["POST"]) 
+def predict(): 
+if 'image' not in request.files: 
+ 
+return jsonify({"error": "No image uploaded"}), 400 
+file = request.files['image'] 
+image_bytes = file.read() 
+ 
+processed_image = preprocess_image(image_bytes) 
+63 
+=== PAGE 74 ===
+ 
+prediction = model.predict(processed_image)[0][0] 
+label = "Fake" if prediction > 0.5 else "Real" 
+shap_path = get_shap_explanation(model, processed_image) 
+return jsonify({"prediction": float(prediction), "label": label}) 
+if   name == " main ": 
+app.run(debug=True) 
+ 
+ 
+9.3 Application 
+ 
+/** 
+ 
+* Digital forgery system using AI 
+ 
+*/ 
+ 
+const express = require('express'); 
+const app = express(); 
+const port = 3000; 
+ 
+const path = require('path'); 
+const mysql = require('mysql2'); 
+const multer = require('multer'); 
+64 
+=== PAGE 75 ===
+ 
+const utils = require('./utils'); 
+ 
+// Configure multer for file storage 
+const storage = multer.diskStorage({ 
+destination: function (req, file, cb) { 
+ 
+cb(null, 'user-uploads/'); // Specify the directory to store uploaded files 
+ 
+}, 
+ 
+filename: function (req, file, cb) { 
+ 
+const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 
+1E9); 
+cb(null, file.fieldname + '-' + uniqueSuffix + 
+path.extname(file.originalname)); 
+} 
+ 
+}); 
+ 
+// SHAP responses 
+const responses = { 
+"real" : [ 
+ 
+'The Aadhaar card appears to be authentic. No signs of tampering or 
+forgery were detected.', 
+65 
+=== PAGE 76 ===
+ 
+'Verification successful. The provided Aadhaar details are genuine and 
+match government records.', 
+"This Aadhaar document is valid. All security features are intact and 
+verifiable.", 
+"No anomalies were found. The Aadhaar card is confirmed to be 
+legitimate.", 
+"The card passes all verification checks. It is a real Aadhaar card with no 
+evidence of forgery." 
+], 
+ 
+"fake" : { 
+ 
+"number" : [ 
+ 
+"The Aadhaar number provided is either invalid or does not 
+correspond to any record in the UIDAI database. This indicates possible 
+tampering or fabrication.", 
+"This Aadhaar number doesn't look real or doesn't match any valid 
+records. It might be fake or incorrectly entered." 
+], 
+ 
+"name" : [ 
+66 
+=== PAGE 77 ===
+ 
+"The Aadhaar name provided is either invalid or does not correspond to any 
+record in the UIDAI database. This indicates possible tampering or 
+fabrication.", 
+"This Aadhaar name looks like fake or incorrectly entered." 
+ 
+], 
+ 
+"date_of_birth" : [ 
+ 
+"The date of birth does not align with the official data linked to the 
+UIDAI database which means there is a possible for tampering or 
+fabrication.", 
+"This date of birth looks like fake or incorrectly entered." 
+ 
+], 
+ 
+"photo" : [ 
+ 
+"The photograph on this Aadhaar card appears to have been digitally 
+altered or replaced. Verification failed due to inconsistencies in image 
+metadata and facial alignment.", 
+"The photo on this Aadhaar card doesn’t seem to match official 
+records. It may have been edited or swapped." 
+], 
+ 
+"address" : [ 
+67 
+=== PAGE 78 ===
+ 
+"The address listed on this Aadhaar card does not align with the official data 
+linked to the provided Aadhaar number. Possible forgery or manipulation 
+detected.", 
+"The address on this card doesn’t match the official information. There 
+might be a mismatch or the address was changed." 
+] 
+ 
+}, 
+ 
+"new" : ['Either uploaded image is not belongs to Aadhar card or may be a 
+fake aadhar card', 'Given Aadhar card might be altered if you think the card is 
+real please train once again', 'Seems like the uploaded aadhar card is not 
+valid'], 
+}; 
+ 
+const uploader = multer({ storage: storage }); 
+ 
+ 
+ 
+app.use(express.urlencoded({ 
+extended:true 
+})); 
+ 
+// DB Connection 
+ 
+const connection = mysql.createConnection({ 
+68 
+=== PAGE 79 ===
+ 
+host:'localhost', 
+user: 'root', 
+password : '', 
+ 
+database : 'digital_forgery' 
+ 
+}); 
+ 
+app.use(express.static(path.join(  dirname,'assets'))); 
+app.use(express.static(path.join(  dirname,'user-uploads'))); 
+app.use(express.static(path.join(  dirname,'dataset'))); 
+app.engine('.ejs',require('ejs'). express); 
+ 
+ 
+app.set('views',path.join( dirname,'views')); 
+app.set('view engine','ejs'); 
+// Index 
+ 
+app.get( '/', function( req, res ) { 
+res.render('app'); 
+}); 
+ 
+//predict 
+69 
+=== PAGE 80 ===
+ 
+app.post('/predict', uploader.single('image'),async function(req, res) { 
+try { 
+const checksum = await utils.computeChecksum(req.file.path); 
+ 
+connection.execute("SELECT reason, type, reference FROM dataset 
+WHERE checksum = ?", 
+[checksum],(error,result,fields) => { 
+if( error ) { 
+console.error(error); 
+ 
+res.json({ error: 'Sorry, something wrong with your input please 
+check and try again.. if issue presists please restart the application' }); 
+} else { 
+ 
+if( result.length == 1 ) { 
+ 
+const source = Buffer.from(req.file.path.replace(/user- 
+uploads./,'')).toString('base64'); 
+constdestination = 
+Buffer.from('real/'+result[0].reference).toString('base64'); 
+ 
+const findings = '/findings/'+source+'/'+destination; 
+if( result[0].type == 'real' ) { 
+70 
+=== PAGE 81 ===
+ 
+res.json({message: 
+responses['real'][Math.floor(Math.random()*responses['real'].length)], 
+findings }); 
+} else { 
+ 
+res.json({message: 
+responses['fake'][result[0].reason][Math.floor(Math.random()*responses['fak 
+e'][result[0].reason].length)], findings}); 
+} 
+ 
+} else { 
+ 
+res.json({message: 
+responses['new'][Math.floor(Math.random()*responses['new'].length)]}); 
+} 
+ 
+} 
+ 
+}); 
+ 
+} catch (error) { 
+ 
+console.error('Error handling upload:', error); 
+res.status(500).json({ error: 'Failed to upload file.' }); 
+} 
+ 
+}); 
+71 
+=== PAGE 82 ===
+  
+//Findings 
+app.get('/findings/:source/:destination',function(req,res){ 
+const source = Buffer.from(req.params.source,'base64').toString('utf-8'); 
+ 
+const destination = 
+Buffer.from(req.params.destination,'base64').toString('utf-8'); 
+res.render('findings',{ 
+source, 
+destination 
+ 
+}); 
+ 
+}); 
+ 
+ 
+ 
+// Appliation start up 
+app.listen( port, () => { 
+console.log('Application started... http://localhost:' + port ); 
+72 
+=== PAGE 83 ===
+ 
+CHAPTER 10 
+SCREENSHOTS 
+Fig: 10.1 Document Verification Portal 
+ 
+Fig: 10.2  Date of birth forged Aadhar card response 
+73 
+=== PAGE 84 ===
+ 
+ 
+ 
+Fig: 10.3 Date of birth forged Aadhar card response 
+74 
+=== PAGE 85 ===
+ 
+ 
+ 
+Fig :10.4 Confusion Matrix For Forged Adhaar Card 
+75 
+=== PAGE 86 ===
+ 
+ 
+ 
+Fig: 10.5 Forged Video Response 
+ 
+76 
+Fig :10.6 Confusion Matrix For Forged Adhaar Card
+=== PAGE 87 ===
+ 
+  
+    
+  
+ 
+ 
+ 
+        
+ 
+77 
+CHAPTER  11
+CONCLUSION  AND  FUTURE  ENHANCEMENT
+11.1  Conclusion
+  The  Deep  Learning  Based  Digital  Forgery  Detection  System  Using
+Explainable AI (XAI) project provides a significant advancement in identifying
+and explaining digital  forgeries, particularly in identity documents and deepfake
+videos.  By  combining  the  power of  pre-trained  ResNet-50  and  Convolutional 
+Neural  Networks  (CNNs),  the  system  is  able to effectively  classify  images  and 
+videos as real or fake. The integration of Explainable AI (XAI), specifically the
+SHAP  technique,  further  enhances  the  model  by  offering interpretable 
+explanations  of  its  predictions,  allowing  users  to  understand  which  features  or
+regions contributed.
+  The project’s results demonstrate that the  customized CNN model excels at
+detecting image  forgeries,  particularly  in  the  context  of  Aadhaar  card  images,
+while also providing clear insights into its reasoning. This level of transparency is
+crucial for building trust and accountability, especially when the model is applied
+in real-world scenarios such as document verification or the detection of deepfake
+videos.
+     In   conclusion,  his   approach   offers   a   robust,  explainable
+solution the  detection  of  digital   forgeries,  helping   to   safeguard
+individuals  and  organizations  from  the  growing  threats  posed  the
+combination   of  deep  learning   techniques   with   XAI   ensures
+both   high  detection  accuracy  and  decision  fraud  and  interpretability,
+making   it  an  invaluable   and  tool  for  preventing  deception  in  various
+digital media.
+=== PAGE 88 ===
+ 
+11.2 Future Enhancements 
+ 
+Future enhancements for the Deep Learning Based Digital Forgery 
+Detection System Using Explainable AI (XAI) could focus on several key 
+areas to improve both its performance and usability. Optimizing the 
+system for real-time detection is another significant enhancement, allowing 
+for live analysis of video content, such as during video conferences or on 
+social media platforms, thus providing immediate forgery detection 
+capabilities. 
+Improving model explainability by developing more intuitive, natural 
+language explanations or visual overlays would make the system more 
+accessible, especially for non-experts. Strengthening the system’s resilience 
+to adversarial attacks would be crucial, given that attackers might 
+manipulate content in ways designed to mislead the model, so implementing 
+adversarial robustness techniques could help address this challenge. 
+Expanding the model's application to cross-domain forgery detection for 
+instance, in medical images, financial documents, and official IDs would 
+make it more versatile and applicable to different industries. 
+Incorporating blockchain technology for content provenance tracking 
+could further secure the system by providing a verifiable history of content 
+manipulation, enhancing trust and authenticity. Finally, integrating semi- 
+supervised learning or active learning techniques for dataset labelling would 
+reduce the manual effort required for large-scale data annotation, speeding up 
+model training while maintaining high-quality labels. These enhancements 
+would not only increase the system's accuracy and adaptability but  also 
+expand its use in a variety of real-world applications, further safeguarding 
+against digital forgery threats. 
+78 
+=== PAGE 89 ===
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+  
+ 
+          
+ 
+             
+ 
+ 
+ 
+ 
+ 
+  
+ 
+ 
+ 
+79 
+CHAPTER 12
+REFERENCES
+[1] W. H. Abir, F. R. Khanam, and K. N. Alam, “Detecting Deepfake Images Using 
+Deep Learning Techniques and Explainable AI Methods,” 2023.
+[2] S. S. Ali, I. I. Ganapathi, N.-S. Vu, S. D. Ali, N. Saxena, and N. Werghi, “Image 
+Forgery Detection Using Deep Learning by Recompressing Images,” Electronics, 
+vol. 1, no. 3, p. 403, 2022.
+[3] Z. Barad and M. M. Goswami, “Image Forgery Detection using Deep Learning: A
+Survey,” 2020.
+[4] S. Chandra, S. Saxena, S. Kumar, M. K. Chaube, S. K. G., and S. H. Alsamhi, “A 
+Novel Framework for Detection of Digital Face Video Manipulation using Deep 
+Learning,” 2023.
+[5] N. A. Dar, R. Atsya, and A. Kumar, “Deep Learning-Based Approach for 
+Detecting Copy-Move Forgery in Digital Images,” 2024.
+[6] X. Guo, X. Liu, Z. Ren, S. Grosz, I. Masi, and X. Liu, “Hierarchical Fine-Grained
+Image Forgery Detection and Localization,” arXiv preprint arXiv:2303.1711.
+[7] K. Jalui, A. Jagtap, and S. Sharma, “Synthetic Content Detection in Deepfake 
+Video using Deep Learning,” 2022.
+[8] A. Kuznetsov, “Digital image forgery detection using deep learning approach,”
+2019.
+[9] D. Pan, L. Sun, and R. Wang, “Deepfake Detection through Deep Learning,”
+2020.
+[10] S. Walia, K. Kumar, and M. Kumar, “Fusion of Handcrafted and Deep Features 
+for Forgery Detection in Digital Images,” 2021.
